@@ -1,0 +1,144 @@
+# Liste des tags autorisés dans le front matter des articles (clé = slug de l'URL /tags/<slug>/).
+# Tout tag absent de cette liste fait échouer le build (onInlineTags: 'throw').
+# Les anciens tags supprimés ou fusionnés sont redirigés en 301 dans static/.htaccess.
+
+antispam:
+  label: "Antispam et filtres"
+  permalink: /antispam
+  description: "Protéger vos boîtes email o2switch du spam : fonctionnement de l'antispam, BoxTrapper, filtres de messagerie et réaction face au phishing."
+
+bases-de-donnees:
+  label: "Bases de données"
+  permalink: /bases-de-donnees
+  description: "Créer et administrer vos bases de données MySQL et PostgreSQL chez o2switch : phpMyAdmin, phpPgAdmin, accès distant et import de grosses bases."
+
+cache:
+  label: "Cache"
+  permalink: /cache
+  description: "Accélérer votre site avec le cache chez o2switch : LiteSpeed Cache, XtremCache (Varnish), Redis, Memcached, PageSpeed et OPcache."
+
+commande-facturation:
+  label: "Commande et facturation"
+  permalink: /commande-facturation
+  description: "Commandes et facturation chez o2switch : factures, renouvellement automatique, remboursement, changement d'offre et renouvellement des domaines."
+
+connexion:
+  label: "Connexion et compte"
+  permalink: /connexion
+  description: "Se connecter à l'espace client et à l'hébergement o2switch : inscription, authentification à deux facteurs et récupération du mot de passe."
+
+contacts:
+  label: "Contacts du compte"
+  permalink: /contacts
+  description: "Gérer les contacts de votre compte o2switch : contact administratif, contact technique et informations de contact de cPanel."
+
+delivrabilite:
+  label: "Envoi et délivrabilité des emails"
+  permalink: /delivrabilite
+  description: "Améliorer l'envoi de vos emails chez o2switch : SPF et DKIM, serveurs SMTP, routage, MX Google Workspace et résolution des problèmes d'envoi."
+
+dns:
+  label: "DNS"
+  permalink: /dns
+  description: "Configurer les DNS d'un domaine pour o2switch : serveurs DNS à renseigner chez OVH, Gandi, Ionos ou Online, éditeur de zone DNS et Cloudflare."
+
+domaines:
+  label: "Domaines et sous-domaines"
+  permalink: /domaines
+  description: "Gérer les domaines de votre hébergement o2switch : ajouter un domaine, créer un sous-domaine, redirections web et héberger plusieurs sites."
+
+email:
+  label: "Emails"
+  permalink: /email
+  description: "Créer et gérer vos adresses email o2switch : webmail, redirecteurs, réponses automatiques, filtres, antispam, SPF/DKIM et espace disque des boîtes."
+
+fichiers-ftp:
+  label: "Fichiers et FTP"
+  permalink: /fichiers-ftp
+  description: "Gérer les fichiers de votre site chez o2switch : comptes FTP, configuration de FileZilla ou Cyberduck, gestionnaire de fichiers et restauration JetBackup."
+
+logiciel-messagerie:
+  label: "Configurer sa messagerie"
+  permalink: /logiciel-messagerie
+  description: "Configurer votre adresse email o2switch sur Outlook, Thunderbird, Mail, iPhone ou Android, et choisir entre POP et IMAP, avec ou sans SSL/TLS."
+
+logs-erreurs:
+  label: "Logs et erreurs"
+  permalink: /logs-erreurs
+  description: "Diagnostiquer les erreurs de votre site chez o2switch : registre des erreurs, logs d'accès, pages d'erreur personnalisées, page blanche et erreur 500."
+
+migration:
+  label: "Changer d'hébergeur"
+  permalink: /migration
+  description: "Changer d'hébergeur pour o2switch : migrer un site web, ses emails et son nom de domaine, et tester le site avant la bascule avec le fichier hosts."
+
+mot-de-passe:
+  label: "Mot de passe"
+  permalink: /mot-de-passe
+  description: "Changer ou récupérer un mot de passe chez o2switch : espace client, cPanel et WordPress, avec les procédures en cas de mot de passe perdu."
+
+nodejs:
+  label: "Node.js"
+  permalink: /nodejs
+  description: "Héberger une application Node.js chez o2switch : déploiement, commandes node, npm et yarn, applications React, Wiki.js et Etherpad."
+
+offres:
+  label: "Offres et hébergement"
+  permalink: /offres
+  description: "Les offres d'hébergement o2switch : caractéristiques de l'Offre Unique (Pro, Grow, Cloud), serveur dédié infogéré, domaine offert et engagement."
+
+pare-feu:
+  label: "Pare-feu"
+  permalink: /pare-feu
+  description: "Le pare-feu de l'hébergement o2switch : liste blanche SSH, blocage d'adresses IP, Tiger Protect, ModSecurity et accès des robots d'IA."
+
+performances:
+  label: "Performances et ressources"
+  permalink: /performances
+  description: "Surveiller les ressources de votre hébergement o2switch : consommation CPU, mémoire et IO, bande passante, espace disque et lenteurs PHP."
+
+php:
+  label: "PHP"
+  permalink: /php
+  description: "Configurer PHP sur l'hébergement o2switch : version et php.ini, limites d'upload et d'exécution, affichage des erreurs, OPcache, Composer et Symfony."
+
+python-ruby:
+  label: "Python et Ruby"
+  permalink: /python-ruby
+  description: "Héberger une application Python ou Ruby on Rails chez o2switch : déploiement, outils de gestion des langages et langages supportés."
+
+securite:
+  label: "Sécurité"
+  permalink: /securite
+  description: "Sécuriser votre hébergement o2switch : authentification à deux facteurs, antivirus Imunify, ModSecurity, Tiger Protect, blocage d'IP et jetons d'API."
+
+ssh:
+  label: "SSH, Git et tâches cron"
+  permalink: /ssh
+  description: "Utiliser la ligne de commande chez o2switch : connexion SSH, terminal web, autorisation dans le pare-feu, dépôts Git, tâches cron et WP-CLI."
+
+ssl:
+  label: "SSL et HTTPS"
+  permalink: /ssl
+  description: "Activer le HTTPS sur votre site chez o2switch : certificat SSL gratuit Let's Encrypt, gestion et statut des certificats, redirection HTTPS forcée."
+
+statistiques:
+  label: "Statistiques de visites"
+  permalink: /statistiques
+  description: "Suivre la fréquentation de votre site chez o2switch : statistiques Awstats, dernières visites, logs d'accès bruts et bande passante."
+
+titulaire:
+  label: "Changement de titulaire"
+  permalink: /titulaire
+  description: "Changer le titulaire d'une prestation o2switch : cession d'un hébergement ou d'un nom de domaine et vérification du titulaire de domaine."
+
+transfert-domaine:
+  label: "Transfert de nom de domaine"
+  permalink: /transfert-domaine
+  description: "Transférer un nom de domaine vers o2switch : récupérer le code de transfert chez OVH, Gandi, Ionos, Online ou Wix et comprendre la procédure."
+
+wordpress:
+  label: "WordPress"
+  permalink: /wordpress
+  description: "Installer et gérer WordPress chez o2switch : installation avec Softaculous, outils WP Tiger, HTTPS, changement d'adresse, WP-CLI et migration."
+

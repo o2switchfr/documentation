@@ -42,6 +42,9 @@ const config: Config = {
           editUrl:
             'https://github.com/o2switchfr/documentation/edit/main/',
           routeBasePath: '/',
+          // Tags limités à la liste de docs/tags.yml (SEO : pas de nouvelles pages /tags/ créées par erreur).
+          tags: 'tags.yml',
+          onInlineTags: 'throw',
         } satisfies DocsOptions,
         blog: false,
         // La page /search/ ne sert plus : elle redirige vers l'accueil.
