@@ -38,9 +38,9 @@ const cpanelCategories = {
 };
 
 const offers = {
-    grow: {name:"Offre Unique Grow", url:'https://www.o2switch.fr/hebergement-illimite/'},
-    cloud: {name:"Offre Unique Cloud", url:'https://www.o2switch.fr/hebergement-illimite/'},
-    pro: {name:"Offre Unique Pro", url:'https://www.o2switch.fr/hebergement-illimite/'},
+    grow: {name:"Offre Unique Grow.", url:'https://www.o2switch.fr/hebergement-illimite/'},
+    cloud: {name:"Offre Unique Cloud.", url:'https://www.o2switch.fr/hebergement-illimite/'},
+    pro: {name:"Offre Unique Pro.", url:'https://www.o2switch.fr/hebergement-illimite/'},
     managed: {name:'Serveurs infogérés', url:'https://www.o2switch.fr/serveurs-dedies/'},
     domains: {name: 'Domaines', url:'https://clients.o2switch.fr/domaine/prix-domaines'},
 };
