@@ -53,6 +53,25 @@ describe('requêtes courantes', () => {
   });
 });
 
+describe('noms composés', () => {
+  it('retrouve TigerMove quand le nom est écrit en deux mots', () => {
+    const url = '/cpanel/o2switch/tigermove-deplacer-site/';
+    assert.equal(rankOf('tiger move', url), 1);
+    assert.equal(rankOf('tiger-move', url), 1);
+    assert.equal(rankOf('Tiger Move lune', url), 1);
+    assert.equal(rankOf('tiger mov', url), 1);
+  });
+
+  it('retrouve les autres outils écrits en deux mots', () => {
+    assert.ok(rankOf('ip xtender', '/cpanel/o2switch/ipxtender-hebergement-multi-ips/') <= 3);
+    assert.ok(rankOf('wp tiger', '/cpanel/o2switch/wptiger/') <= 3);
+  });
+
+  it("ne change rien quand les mots n'ont pas de forme collée dans l'index", () => {
+    assert.ok(rankOf('filtre antispam', '/cpanel/emails/filtre-antispam/') <= 3);
+  });
+});
+
 describe("recherche dans l'URL", () => {
   it('retrouve une page par un mot du slug absent du titre', () => {
     assert.ok(rankOf('import massif', '/cpanel/emails/import-massif-compte-email/') <= 3);

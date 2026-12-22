@@ -128,6 +128,13 @@
     height: 48px;
 }
 
+.icon-o2switch-tiger-cache {
+    background-image: url('/img/sprites/o2switch-tiger-cache.png?v=1');
+    background-repeat: no-repeat;
+    width: 48px;
+    height: 48px;
+}
+
 /**
  ** The SVG icons
  */
