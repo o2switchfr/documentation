@@ -132,12 +132,12 @@ const cpanelTool = {
         offers: all_offers,
     },
     'o2switch-tigermove': {
-        name:"Tiger’Move",
+        name:"TigerMove",
         desc:"Permet de déplacer un site internet, ses bases de données, ses e-mails et ses sous-domaines vers une lune ou un autre compte o2switch",
         icon:"o2switch-tigermove",
         cat: cpanelCategories.o2switch,
         to: '/cpanel/o2switch/tigermove-deplacer-site',
-        offers: [offers.cloud, offers.pro, offers.managed],
+        offers: [offers.cloud, offers.pro],
     },
     'o2switch-wp-tiger': {
         name:"WPTiger",
