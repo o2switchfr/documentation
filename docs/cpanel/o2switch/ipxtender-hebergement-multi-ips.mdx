@@ -1,6 +1,6 @@
 ---
 title: ipXtender, l'outil pour un hébergement SEO Multi IP
-sidebar_label: IpXtender
+sidebar_label: ipXtender
 description: L'outil ipXtender vous offre la possibilité de changer l'adresse IP liée à votre site internet. Utile pour un réseau de sites et un hébergement SEO
 image: /img/docs/tools/o2switch-ipxtender.png
 tags:
@@ -48,7 +48,7 @@ IPs internes.
   * les autres adresses IP n'appartiennent pas à o2switch et permettent de fournir plus de diversité. Par contre, cela
 ajoute un intermédiaire technique supplémentaire. Ce sont les IPs externes.
   * Les IP **"Premium"**  correspondent à des adresses issues de serveurs mutualisés o2switch, utilisés par des sites
-   au trafic classique et légitime. Elles ne sont pas exclusivement dédiées à IPXtender, mais sont considérées comme
+   au trafic classique et légitime. Elles ne sont pas exclusivement dédiées à ipXtender, mais sont considérées comme
     plus propres, car associées à une activité normale et stable. 
   De nouvelles IP viendront régulièrement enrichir le service, à raison d’une quinzaine par mois environ.
 
@@ -56,7 +56,7 @@ ajoute un intermédiaire technique supplémentaire. Ce sont les IPs externes.
 Certaines personnes pensent qu'il n'y a que les sites SEO / PBN qui sont hébergés sur ces adresses IP là.
 
 **Ce n'est pas le cas**. L'activation d'ipXtender est un pré-requis à l'activation des systèmes de caches comme
-[xtremCache](/cpanel/o2switch/xtremcache-varnish) ou [Litespeed](/cpanel/o2switch/litespeed-cache-webadc). Une IP est
+[XtremCache](/cpanel/o2switch/xtremcache-varnish) ou [LSCache](/cpanel/o2switch/litespeed-cache-webadc). Une IP est
 sélectionnée aléatoirement dans ce cas.
 
 Donc pour les personnes qui s'inquièteraient du fait que ces adresses IP sont uniquement utilisées à des fins SEO, soyez
@@ -90,12 +90,12 @@ choisir l'un des domaines configurés sur l'hébergement puis valider.
 
 <Image
     src="/img/docs/cpanel/o2switch/ipxtender-changer-adresse-ip.png"
-    alt="Capture d'écran de l'outil ipxtender sur le formulaire de changement d'adresse IP"
+    alt="Capture d'écran de l'outil ipXtender sur le formulaire de changement d'adresse IP"
     caption="Formulaire de l'outil ipXtender permettant de changer l'adresse IP du site internet"
     title="Changer l'adresse IP du nom de domaine"/>
 
 Lorsque l'outil va changer l'adresse IP du site internet, il va effectuer plusieurs vérifications. En résumé, il va :
-  * vérifier que l'infrastructure ipxtender est bien fonctionnelle / pas en maintenance, afin d'éviter une activation partielle
+  * vérifier que l'infrastructure ipXtender est bien fonctionnelle / pas en maintenance, afin d'éviter une activation partielle
   * détecter la configuration MX du domaine et faire les ajustements nécessaires afin de ne pas casser la partie Email du domaine
   * changer l'adresse IP du domaine
 
@@ -119,7 +119,7 @@ récapitulatif.
 
 <Image
     src="/img/docs/cpanel/o2switch/ipxtender-adresse-ip-changee.png"
-    alt="Capture d'écran de l'outil ipxtender avec la liste des noms de domaine et adresses IP"
+    alt="Capture d'écran de l'outil ipXtender avec la liste des noms de domaine et adresses IP"
     caption="L'adresse IP du site a bien été changée correctement"
     title="L'adresse IP est changée"/>
 
@@ -130,7 +130,7 @@ domaines en une seule fois.
 
 <Image
     src="/img/docs/cpanel/o2switch/ipxtender-changer-plusieurs-ips.png"
-    alt="Capture d'écran de l'outil ipxtender pour changer l'adresse IP de plusieurs sites"
+    alt="Capture d'écran de l'outil ipXtender pour changer l'adresse IP de plusieurs sites"
     caption="Mode bulk permettant de changer l'adresse IP de plusieurs sites"
     title="Changement de l'adresse IP en masse"/>
 
@@ -179,7 +179,7 @@ sous-domaine mail** créé/modifié à l'étape précédente
 
 
 Si le serveur retourne une erreur 503 avec un message texte court, cela signifie que le domaine pointe sur le serveur
-d'ipxtender mais que quelque chose ne va pas.
+d'ipXtender mais que quelque chose ne va pas.
 
 <Image
     src="/img/docs/cpanel/o2switch/ipxtender-503.png"
@@ -195,7 +195,7 @@ ensuite explique la raison de l'erreur.
 
 > Pas de configuration pour le domaine 'domain.tld' (ipxtender/lscache/xtremcache actif/configuré ?)
 
-L'erreur là indique que le nom de domaine pointe sur le serveur d'ipxtender mais le serveur ipxtender n'a pas
+L'erreur là indique que le nom de domaine pointe sur le serveur d'ipXtender mais le serveur ipXtender n'a pas
 connaissance de votre nom de domaine, il n'a pas été configuré pour l'accepter.
 
 Solution : faire l'association domaine et de l'adresse IP dans l'outil ipXtender sur cPanel
@@ -217,7 +217,7 @@ Solutions :
 ### CloudFlare ou autres CDN
 
 
-**N'activez pas CloudFlare** (ou autres CDN similaires) en complément d'ipxtender, cela est **totalement inutile**,
+**N'activez pas CloudFlare** (ou autres CDN similaires) en complément d'ipXtender, cela est **totalement inutile**,
 voire-même contre productif. En activant Cloudflare, ce sont les adresses IPs de Cloudflare qui seront associées au nom
 de domaine donc l'IP choisie dans ipXtender ne sera pas affichée publiquement (donc sans effet).
 

@@ -76,8 +76,8 @@ const cpanelTool = {
         offers: all_offers,
     },
     'o2switch-lscache': {
-        name:"LiteSpeed LSCache",
-        desc:"Améliore la vitesse de chargement des sites en activant un puissant cache serveur : LScache",
+        name:"LSCache",
+        desc:"Améliore la vitesse de chargement des sites en activant un puissant cache serveur : LSCache",
         icon:"o2switch-lscache",
         cat: cpanelCategories.o2switch,
         to: '/cpanel/o2switch/litespeed-cache-webadc',
@@ -92,7 +92,7 @@ const cpanelTool = {
         offers: all_offers,
     },
     'o2switch-multiple-accounts': {
-        name:"Gestion de mon Univers Web",
+        name:"Mon Univers Web",
         desc:"Améliore la sécurité et le cloisonnement des sites en permettant la création de sous-compte cPanel",
         icon:"o2switch-multiple-accounts",
         cat: cpanelCategories.o2switch,
@@ -156,7 +156,7 @@ const cpanelTool = {
         offers: all_offers,
     },
     'o2switch-xtrem-cache': {
-        name:"xtremCache",
+        name:"XtremCache",
         desc:"Améliore la vitesse de chargement des sites en permettant l'activation d'un puissant cache serveur Varnish",
         icon:"o2switch-xtrem-cache",
         cat: cpanelCategories.o2switch,

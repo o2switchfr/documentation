@@ -15,13 +15,13 @@ PHP X-Ray est un outil de diagnostic disponible depuis cPanel. Il permet d'analy
 
 PHP X-Ray est particulièrement utile lorsqu'un site PHP, comme WordPress, PrestaShop, Joomla, Drupal ou une application sur mesure, présente des lenteurs difficiles à isoler.
 
-<Admonition type="warning" title="Cas particulier : domaines utilisant IPXtender / LSCache">
+<Admonition type="warning" title="Cas particulier : domaines utilisant ipXtender / LSCache">
 
-Sur nos hébergements, certains domaines peuvent utiliser [IPXtender](https://faq.o2switch.fr/cpanel/o2switch/ipxtender-hebergement-multi-ips/), notamment dans le cadre de l’utilisation de [LSCache](https://faq.o2switch.fr/cpanel/o2switch/litespeed-cache-webadc/).
+Sur nos hébergements, certains domaines peuvent utiliser [ipXtender](https://faq.o2switch.fr/cpanel/o2switch/ipxtender-hebergement-multi-ips/), notamment dans le cadre de l’utilisation de [LSCache](https://faq.o2switch.fr/cpanel/o2switch/litespeed-cache-webadc/).
 
 Dans ce cas, le domaine peut pointer vers une IP associée à un autre serveur que celui du compte cPanel principal. Les requêtes web, les logs et l'exécution PHP peuvent alors être traités sur ce serveur distant.
 
-Dans cette situation, PHP X-Ray lancé depuis le cPanel du compte peut ne pas capturer les requêtes du domaine concerné. Si le domaine utilise IPXtender, l'analyse PHP X-Ray peut donc être impossible ou ne pas retourner de résultat exploitable.
+Dans cette situation, PHP X-Ray lancé depuis le cPanel du compte peut ne pas capturer les requêtes du domaine concerné. Si le domaine utilise ipXtender, l'analyse PHP X-Ray peut donc être impossible ou ne pas retourner de résultat exploitable.
 
 Avant de lancer une analyse, vérifiez que le domaine testé est bien exécuté sur le serveur associé au compte cPanel.
 
@@ -387,7 +387,7 @@ Il ne permet pas directement de :
 - optimiser une base de données à votre place
 - modifier le code d'un thème ou d'un plugin
 - diagnostiquer les lenteurs purement côté navigateur, comme un script JavaScript externe lent
-- analyser correctement un domaine dont l'exécution PHP se fait sur un autre serveur via IPXtender
+- analyser correctement un domaine dont l'exécution PHP se fait sur un autre serveur via ipXtender
 
 Les résultats doivent donc être interprétés selon le contexte du site.
 
@@ -401,7 +401,7 @@ Non. PHP X-Ray est un outil de diagnostic. Il permet d’identifier les élémen
 
 ### Pourquoi PHP X-Ray ne remonte aucun résultat ?
 
-Le rapport peut rester vide si aucune requête PHP n’est exécutée pendant l’analyse, si la page est servie depuis le cache, si le masque d’URL ne correspond pas à la page testée, ou si le domaine est exécuté sur un autre serveur via IPXtender.
+Le rapport peut rester vide si aucune requête PHP n’est exécutée pendant l’analyse, si la page est servie depuis le cache, si le masque d’URL ne correspond pas à la page testée, ou si le domaine est exécuté sur un autre serveur via ipXtender.
 
 ### PHP X-Ray fonctionne-t-il avec LSCache ?
 
