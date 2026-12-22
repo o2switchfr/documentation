@@ -124,7 +124,7 @@ const cpanelTool = {
         offers: all_offers,
     },
     'o2switch-tiger-cache': {
-        name:"Tiger Cache",
+        name:"TigerCache",
         desc:"Permet d'activer un cache de pages avec OpenLiteSpeed sur un domaine ou un sous-domaine, sans changer d'adresse IP",
         icon:"o2switch-tiger-cache",
         cat: cpanelCategories.o2switch,
@@ -140,7 +140,7 @@ const cpanelTool = {
         offers: all_offers,
     },
     'o2switch-tigermove': {
-        name:"Tiger’Move",
+        name:"TigerMove",
         desc:"Permet de déplacer un site internet, ses bases de données, ses e-mails et ses sous-domaines vers une lune ou un autre compte o2switch",
         icon:"o2switch-tigermove",
         cat: cpanelCategories.o2switch,

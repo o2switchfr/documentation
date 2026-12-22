@@ -80,7 +80,7 @@ function matchToken(typed: TypedIndex, token: string, isLast: boolean, allowFuzz
   const stems = index.pipeline.runString(token);
   const stemsOrToken = stems.length > 0 ? stems : [folded];
 
-  // Un nom écrit « Tiger’Move » dans une page reste trouvable en « tigermove » : on rapproche les termes
+  // Un nom écrit « TigerMove » dans une page reste trouvable en « tigermove » : on rapproche les termes
   // de l'index sans leur apostrophe.
   const withApostrophe = (stem: string) => typed.apostrophes.get(stem) ?? [];
   const exact = [

@@ -1,15 +1,15 @@
 ---
-title: Tiger Cache, le cache de pages avec OpenLiteSpeed
-sidebar_label: Tiger Cache
-description: Tiger Cache active un cache de pages avec OpenLiteSpeed sur un domaine ou un sous-domaine, depuis le cPanel o2switch et sans changement d'adresse IP.
+title: TigerCache, le cache de pages avec OpenLiteSpeed
+sidebar_label: TigerCache
+description: TigerCache active un cache de pages avec OpenLiteSpeed sur un domaine ou un sous-domaine, depuis le cPanel o2switch et sans changement d'adresse IP.
 tags:
   - cache
   - performances
 ---
 
-# Tiger Cache, le cache de pages avec OpenLiteSpeed
+# TigerCache, le cache de pages avec OpenLiteSpeed
 
-**Tiger Cache** est un système de cache d'o2switch qui s'applique à un domaine comme à un sous-domaine. Il s'active
+**TigerCache** est un système de cache d'o2switch qui s'applique à un domaine comme à un sous-domaine. Il s'active
 depuis le cPanel, sans changement d'adresse IP, et s'appuie sur **OpenLiteSpeed**, la version open source de
 LiteSpeed Web Server.
 
@@ -17,21 +17,21 @@ LiteSpeed Web Server.
 
 ## Présentation
 
-Tiger Cache garde en mémoire les pages générées par PHP. Le serveur les renvoie ensuite sans relancer le site,
+TigerCache garde en mémoire les pages générées par PHP. Le serveur les renvoie ensuite sans relancer le site,
 ce qui réduit la charge et accélère l'affichage. Son fonctionnement est comparable à celui de
 [LiteSpeed LsCache](/cpanel/o2switch/litespeed-cache-webadc).
 
-Tiger Cache est géré directement au niveau du mutualisé. Vous n'avez pas accès aux réglages du serveur LiteSpeed.
+TigerCache est géré directement au niveau du mutualisé. Vous n'avez pas accès aux réglages du serveur LiteSpeed.
 Vous choisissez le mode d'un domaine, vous vérifiez le cache et vous le remettez à zéro depuis le cPanel.
 Aucun réglage serveur n'est à faire.
 
-### Tiger Cache ou LiteSpeed LsCache
+### TigerCache ou LiteSpeed LsCache
 
-Pour un site classique sur un domaine principal, LiteSpeed LsCache fonctionne très bien et Tiger Cache n'est pas
-nécessaire. Tiger Cache est surtout conseillé pour un **sous-domaine**, où c'est la solution la plus simple. C'est
+Pour un site classique sur un domaine principal, LiteSpeed LsCache fonctionne très bien et TigerCache n'est pas
+nécessaire. TigerCache est surtout conseillé pour un **sous-domaine**, où c'est la solution la plus simple. C'est
 aussi la solution quand les DNS ne sont pas gérés chez o2switch.
 
-|                      | LiteSpeed LsCache                                                    | Tiger Cache                |
+|                      | LiteSpeed LsCache                                                    | TigerCache                |
 |----------------------|----------------------------------------------------------------------|----------------------------|
 | Usage conseillé      | Site classique, domaine principal                                    | Sous-domaine               |
 | Sous-domaines        | Non compatible                                                       | Compatible                 |
@@ -39,12 +39,12 @@ aussi la solution quand les DNS ne sont pas gérés chez o2switch.
 | Propagation DNS      | Quelques heures, erreurs 503 possibles pendant la bascule            | Aucune                     |
 | DNS chez o2switch    | Recommandé                                                           | Non requis                 |
 
-## Activer Tiger Cache depuis le cPanel
+## Activer TigerCache depuis le cPanel
 
-Tiger Cache se trouve dans le groupe « **Les outils exclusifs o2switch** » de la page d'accueil du cPanel.
+TigerCache se trouve dans le groupe « **Les outils exclusifs o2switch** » de la page d'accueil du cPanel.
 
   1. Connectez-vous à votre cPanel.
-  2. Dans « **Les outils exclusifs o2switch** », cliquez sur « **Tiger Cache** ».
+  2. Dans « **Les outils exclusifs o2switch** », cliquez sur « **TigerCache** ».
   3. La page liste vos domaines. Chaque ligne affiche le serveur actuel du site dans un badge, par exemple « **Apache** ».
   4. Repérez le domaine voulu.
      * La barre « **Rechercher un domaine** » filtre la liste.
@@ -55,9 +55,9 @@ Tiger Cache se trouve dans le groupe « **Les outils exclusifs o2switch** » de 
 
 <Image
     src="/img/docs/cpanel/o2switch/tiger-cache-liste-domaines.webp"
-    alt="Liste des domaines dans Tiger Cache, avec le menu des modes, le bouton de vérification et le bouton de remise à zéro"
-    caption="Liste des domaines de l'outil Tiger Cache"
-    title="Liste des domaines de Tiger Cache"/>
+    alt="Liste des domaines dans TigerCache, avec le menu des modes, le bouton de vérification et le bouton de remise à zéro"
+    caption="Liste des domaines de l'outil TigerCache"
+    title="Liste des domaines de TigerCache"/>
 
 <Badge text="1" type="danger" /> La flèche à droite du bouton « **Activer OpenLitespeed** » ouvre un menu de trois choix :
 
@@ -69,13 +69,13 @@ Tiger Cache se trouve dans le groupe « **Les outils exclusifs o2switch** » de 
 
 <Badge text="2" type="danger" /> Le bouton en forme de liste à cocher vérifie le cache du domaine.
 
-<Badge text="3" type="danger" /> La flèche circulaire rouge remet le cache à zéro, ce qui désactive Tiger Cache sur le domaine.
+<Badge text="3" type="danger" /> La flèche circulaire rouge remet le cache à zéro, ce qui désactive TigerCache sur le domaine.
 
-Pour désactiver Tiger Cache, cliquez sur le bouton de remise à zéro de la ligne du domaine.
+Pour désactiver TigerCache, cliquez sur le bouton de remise à zéro de la ligne du domaine.
 
 ## Les deux modes
 
-Tiger Cache propose deux modes. Ils se distinguent par la lecture du fichier `.htaccess`.
+TigerCache propose deux modes. Ils se distinguent par la lecture du fichier `.htaccess`.
 
 |                                                  | OpenLiteSpeed seul                                              | Apache + OpenLiteSpeed                              |
 |--------------------------------------------------|-----------------------------------------------------------------|-----------------------------------------------------|
@@ -158,20 +158,20 @@ cesse de fonctionner.
 
 | Combinaison                                                                          | Statut                                    |
 |--------------------------------------------------------------------------------------|-------------------------------------------|
-| Tiger Cache + LiteSpeed LsCache                                                      | Interdit                                  |
-| Tiger Cache + extension de cache de page (WP Rocket, W3 Total Cache, WP Super Cache) | Interdit                                  |
-| Tiger Cache + cache Cloudflare                                                       | Incompatible                              |
-| Tiger Cache + [Redis](/cpanel/o2switch/redis) ou [Memcached](/cpanel/o2switch/memcached) (cache d'objets) | Possible, indiqué pour les sites e-commerce |
+| TigerCache + LiteSpeed LsCache                                                      | Interdit                                  |
+| TigerCache + extension de cache de page (WP Rocket, W3 Total Cache, WP Super Cache) | Interdit                                  |
+| TigerCache + cache Cloudflare                                                       | Incompatible                              |
+| TigerCache + [Redis](/cpanel/o2switch/redis) ou [Memcached](/cpanel/o2switch/memcached) (cache d'objets) | Possible, indiqué pour les sites e-commerce |
 | LiteSpeed LsCache + [XtremCache](/cpanel/o2switch/xtremcache-varnish)                | Impossible, ne s'activent pas ensemble    |
 
-L'extension LiteSpeed Cache pour WordPress s'installe manuellement avec Tiger Cache. Certains de ses réglages ne
+L'extension LiteSpeed Cache pour WordPress s'installe manuellement avec TigerCache. Certains de ses réglages ne
 fonctionnent pas avec OpenLiteSpeed.
 
 ## Vérifier le cache
 
-Dans la liste de Tiger Cache, le premier bouton à droite du domaine (la liste à cocher) vérifie le cache. Le badge à
+Dans la liste de TigerCache, le premier bouton à droite du domaine (la liste à cocher) vérifie le cache. Le badge à
 côté du domaine indique le serveur du site : il affiche « **Apache** » avant l'activation et change une fois
-Tiger Cache activé.
+TigerCache activé.
 
 Vous pouvez aussi contrôler les en-têtes de la page. Interrogez directement l'URL finale de la page, deux fois de suite :
 
@@ -181,7 +181,7 @@ curl -sI https://www.votre-domaine.fr/ | grep -i x-litespeed-cache
 ```
 
 La première réponse affiche en général `miss`, la seconde `hit`. Un `hit` confirme que la page vient du cache.
-L'en-tête renvoyé par Tiger Cache est `x-litespeed-cache`.
+L'en-tête renvoyé par TigerCache est `x-litespeed-cache`.
 
 :::warning Attention aux redirections
 Si le domaine redirige de `www` vers le domaine principal, ou l'inverse, la page qui redirige n'est pas servie
@@ -197,7 +197,7 @@ Si l'en-tête reste absent sur la page finale, vérifiez le mode choisi et qu'au
   * **Le `.htaccess` est modifié sans effet.** Vérifiez le mode, puis la présence du bloc en haut du fichier.
     Remettez ensuite le cache à zéro et testez en navigation privée.
   * **Une page modifiée s'affiche encore à l'ancienne.** La page est servie depuis le cache. Remettez le cache à zéro
-    depuis la liste de Tiger Cache.
+    depuis la liste de TigerCache.
   * **L'en-tête `x-litespeed-cache` est absent.** Testez l'URL finale après redirection (`www` ou domaine principal).
     Vérifiez aussi qu'un seul système de cache est actif.
   * **Le site se comporte de façon étrange.** Cherchez un deuxième cache de page : LsCache, extension WordPress,
