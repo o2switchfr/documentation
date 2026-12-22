@@ -131,6 +131,14 @@ const cpanelTool = {
         to: '/cpanel/o2switch/tiger-protect-waf',
         offers: all_offers,
     },
+    'o2switch-tigermove': {
+        name:"TigerMove",
+        desc:"Permet de déplacer un site internet, ses bases de données, ses e-mails et ses sous-domaines vers une lune ou un autre compte o2switch",
+        icon:"o2switch-tigermove",
+        cat: cpanelCategories.o2switch,
+        to: '/cpanel/o2switch/tigermove-deplacer-site',
+        offers: [offers.cloud, offers.pro],
+    },
     'o2switch-wp-tiger': {
         name:"WPTiger",
         desc:"WPTiger est une boite à outils pour faciliter l'administration et gestion de sites WordPress",

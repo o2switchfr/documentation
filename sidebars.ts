@@ -511,6 +511,7 @@ const sidebars: SidebarsConfig = {
             'cpanel/o2switch/wptiger/index',
             'cpanel/o2switch/univers-web-sous-comptes',
             'cpanel/o2switch/tiger-protect-waf',
+            'cpanel/o2switch/tigermove-deplacer-site',
             'cpanel/o2switch/ipxtender-hebergement-multi-ips',
             'cpanel/o2switch/litespeed-cache-webadc',
             'cpanel/o2switch/xtremcache-varnish',        
