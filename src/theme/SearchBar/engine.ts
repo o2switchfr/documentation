@@ -29,6 +29,8 @@ type TypedIndex = {
   documents: Map<string, SearchDocument>;
   index: ReturnType<typeof lunr.Index.load>;
   terms: string[];
+  /** Termes de l'index qui contiennent une apostrophe (« tiger’mov »), classés par forme sans apostrophe (« tigermov »). */
+  apostrophes: Map<string, string[]>;
 };
 
 const MAX_TOKENS = 8;
@@ -37,6 +39,8 @@ const MIN_FUZZY_LENGTH = 4;
 const WEIGHT = {exact: 1, prefix: 0.7, fuzzy: 0.4};
 /** Pénalité quand seule une partie des mots de la requête correspond. */
 const PARTIAL_PENALTY = 0.4;
+
+const APOSTROPHES = /['’]/g;
 
 function fold(text: string): string {
   return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -76,12 +80,22 @@ function matchToken(typed: TypedIndex, token: string, isLast: boolean, allowFuzz
   const stems = index.pipeline.runString(token);
   const stemsOrToken = stems.length > 0 ? stems : [folded];
 
-  const exact = stemsOrToken.filter((stem) => stem in index.invertedIndex);
+  // Un nom écrit « Tiger’Move » dans une page reste trouvable en « tigermove » : on rapproche les termes
+  // de l'index sans leur apostrophe.
+  const withApostrophe = (stem: string) => typed.apostrophes.get(stem) ?? [];
+  const exact = [
+    ...stemsOrToken.filter((stem) => stem in index.invertedIndex),
+    ...stemsOrToken.flatMap(withApostrophe),
+  ];
   // Début de mot : toujours pour le mot en cours de saisie, et pour les autres mots seulement
   // s'ils ne correspondent à rien tels quels.
   const prefix = isLast || exact.length === 0
     ? terms
-        .filter((term) => !exact.includes(term) && (term.startsWith(folded) || stemsOrToken.some((s) => term.startsWith(s))))
+        .filter((term) => {
+          if (exact.includes(term)) return false;
+          const bare = term.replace(APOSTROPHES, '');
+          return bare.startsWith(folded) || stemsOrToken.some((s) => bare.startsWith(s));
+        })
         .slice(0, MAX_PREFIX_TERMS)
     : [];
 
@@ -187,11 +201,17 @@ function joinedVariants(tokens: string[]): string[][] {
 export function createEngine(data: SerializedIndex[]): Engine {
   const typed: TypedIndex[] = data.map(({documents, index}, type) => {
     const loaded = lunr.Index.load(index);
+    const terms = Object.keys(loaded.invertedIndex);
     return {
       type,
       documents: new Map(documents.map((document): [string, SearchDocument] => [String(document.i), document])),
       index: loaded,
-      terms: Object.keys(loaded.invertedIndex),
+      terms,
+      apostrophes: terms.reduce((map, term) => {
+        const bare = term.replace(APOSTROPHES, '');
+        if (bare !== term) map.set(bare, [...(map.get(bare) ?? []), term]);
+        return map;
+      }, new Map<string, string[]>()),
     };
   });
   const pages = typed[0].documents;
