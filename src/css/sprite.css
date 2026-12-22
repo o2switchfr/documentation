@@ -118,6 +118,17 @@
 }
 
 /**
+ ** Icons not in the cPanel sprite yet, served as standalone images.
+ */
+.icon-o2switch-tigermove {
+    background-image: url('/img/sprites/o2switch-tigermove.png?v=1');
+    background-repeat: no-repeat;
+    background-size: 48px 48px;
+    width: 48px;
+    height: 48px;
+}
+
+/**
  ** The SVG icons
  */
 
