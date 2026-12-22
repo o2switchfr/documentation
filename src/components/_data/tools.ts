@@ -76,8 +76,8 @@ const cpanelTool = {
         offers: all_offers,
     },
     'o2switch-lscache': {
-        name:"LiteSpeed LSCache",
-        desc:"Améliore la vitesse de chargement des sites en activant un puissant cache serveur : LScache",
+        name:"LSCache",
+        desc:"Améliore la vitesse de chargement des sites en activant un puissant cache serveur : LSCache",
         icon:"o2switch-lscache",
         cat: cpanelCategories.o2switch,
         to: '/cpanel/o2switch/litespeed-cache-webadc',

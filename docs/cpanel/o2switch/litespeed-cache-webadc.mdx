@@ -1,56 +1,56 @@
 ---
-title: Activer le cache LiteSpeed LsCache
-sidebar_label: Litespeed Lscache
-description: L'outil Litespeed lscache permet d'activer un système de cache serveur litespeed/lscache sur un site internet hébergés. Améliore les performances.
+title: Activer le cache LSCache de LiteSpeed
+sidebar_label: LSCache
+description: L'outil LSCache permet d'activer le système de cache serveur de LiteSpeed sur un site internet hébergé. Améliore les performances.
 keywords: ["lenteur", "site lent", "vitesse", "optimisation", "lscache"]
 image: /img/docs/tools/o2switch-lscache.png
 tags:
   - cache
 ---
 
-# Activer le cache LsCache de LiteSpeed sur l'hébergement o2switch
+# Activer le cache LSCache de LiteSpeed sur l'hébergement o2switch
 
 LiteSpeed est un serveur web alternatif, haute performance, qui propose la technologie de cache serveur nommé
-**lscache**.
+**LSCache**.
 
-L'outil **LiteSpeed LSCache** permet d'activer, gratuitement, **LsCache**, un **outil de cache** directement intégré
+L'outil **LSCache** permet d'activer, gratuitement, ce **système de cache** directement intégré
 au serveur web.
 
-LsCache présente des performances similaires à [XtremCache](/cpanel/o2switch/xtremcache-varnish), autre outil que nous proposons, mais basé sur Varnish.
+LSCache présente des performances similaires à [XtremCache](/cpanel/o2switch/xtremcache-varnish), autre outil que nous proposons, mais basé sur Varnish.
 
-LsCache propose un plugin pour les outils/CMS les plus connus : WordPress, Joomla!, Prestashop, Drupal, Magento, etc.
+LSCache propose un plugin pour les outils/CMS les plus connus : WordPress, Joomla!, Prestashop, Drupal, Magento, etc.
 
-Pour cette raison, le **cache serveur lscache est plus simple** à mettre en place grâce aux extensions proposées sur
+Pour cette raison, le **cache serveur LSCache est plus simple** à mettre en place grâce aux extensions proposées sur
 les CMS. Les extensions s'occupant d'optimiser/configurer les sites pour améliorer la mise en cache.
 
-L'outil litespeed dans cPanel vos permet donc de disposer d'un
-[hébergement litespeed lscache](https://www.o2switch.fr/hebergement-illimite/).
+L'outil LSCache dans cPanel vous permet donc de disposer d'un
+[hébergement LiteSpeed avec LSCache](https://www.o2switch.fr/hebergement-illimite/).
 
 <PreviewToolCard tool='o2switch-lscache' />
 
 ## Activer LSCache sur un site
 
-Pour activer le cache LiteSpeed LSCache sur un site internet, il faut faire deux choses :
-  1. Il faut activer LiteSpeed LSCache sur le nom de domaine via l'outil LSCache dans cPanel
-  2. Puis, il faut installer l'extension Litespeed sur le site internet. L'extension se charge de configurer le site pour
+Pour activer LSCache sur un site internet, il faut faire deux choses :
+  1. Il faut activer LSCache sur le nom de domaine via l'outil LSCache dans cPanel
+  2. Puis, il faut installer l'extension LiteSpeed sur le site internet. L'extension se charge de configurer le site pour
 optimiser le fonctionnement du cache.
 
 ### Activer LiteSpeed sur le nom de domaine
 
-Pour activer le cache sur le nom de domaine, il suffit d'aller dans l'outil **Litespeed lscache** puis de cliquer sur
-le bouton **Activer Litespeed WebADC - LSCache** en face du nom de domaine.
+Pour activer le cache sur le nom de domaine, il suffit d'aller dans l'outil **LSCache** puis de cliquer sur
+le bouton **Activer LiteSpeed Web ADC - LSCache** en face du nom de domaine.
 
 :::info Hébergement Scale'UP
 
 Sur un hébergement Scale'UP, l'outil n'est pas disponible et cette étape n'est pas nécessaire, car l'hébergement
-dispose nativement de Litespeed.
+dispose nativement de LiteSpeed.
 :::
 
 <Image
     src="/img/docs/cpanel/o2switch/litespeed-lscache-activation.png"
-    alt="Capture d'écran de l'outil LiteSpeed lscache sur le formulaire d'activation"
-    caption="Formulaire d'activation de Litespeed lscache sur un hébergement o2switch"
-    title="Activation de Litespeed lscache"/>
+    alt="Capture d'écran de l'outil LSCache sur le formulaire d'activation"
+    caption="Formulaire d'activation de LSCache sur un hébergement o2switch"
+    title="Activation de LSCache"/>
 
 Cette activation aura pour effet de changer l'adresse IP du site internet, cela active automatiquement ipXtender (c'est
 un prérequis) et active le serveur WebADC (une version plus puissante de LiteSpeed fonctionnant en mode cluster).
@@ -65,11 +65,11 @@ la zone DNS du domaine, car o2switch ne sera pas en mesure de le faire pour vous
 
 Si vous utilisez un service de CDN, comme CloudFlare, alors il ne faut pas activer le cache LiteSpeed car cela causera
 des problèmes, notamment d'invalidation de cache, car vous aurez 2 niveaux de caches différents : celui de CloudFlare
-et celui de Litespeed. Officiellement, nous ne supportons pas l'activation de CloudFlare et de cet outil.
+et celui de LiteSpeed. Officiellement, nous ne supportons pas l'activation de CloudFlare et de cet outil.
 :::
 
 
-### Installer l'extension Litespeed sur le site
+### Installer l'extension LiteSpeed sur le site
 
 Ensuite, il faut installer [l'extension LiteSpeed](https://www.litespeedtech.com/products/cache-plugins) sur le site
 internet.
@@ -92,18 +92,18 @@ Ensuite il faut bien **activer** l'extension en cliquant sur le bouton d'activat
 
 <Image
     src="/img/docs/cpanel/o2switch/litespeed-installation-wordpress.png"
-    alt="Capture d'écran de WordPress montrant comment installer l'extension Litespeed"
-    caption="Procédure d'installation de l'extension Litespeed sur WordPress"
-    title="Installation de Litespeed lscache sur WordPress"/>
+    alt="Capture d'écran de WordPress montrant comment installer l'extension LiteSpeed"
+    caption="Procédure d'installation de l'extension LiteSpeed sur WordPress"
+    title="Installation de l'extension LiteSpeed sur WordPress"/>
 
 ### Tester le fonctionnement du cache
 
 Après avoir effectué vos réglages, vous pouvez vérifier que le cache est bien actif en cliquant sur le bouton
-**Vérification** dans l'outil Litespeed sur l'hébergement.
+**Vérification** dans l'outil LSCache sur l'hébergement.
 
 <Image
     src="/img/docs/cpanel/o2switch/litespeed-verifier-cache.png"
-    alt="Capture d'écran de l'outil Litespeed avec la liste des domaines configurés sur l'hébergement"
+    alt="Capture d'écran de l'outil LSCache avec la liste des domaines configurés sur l'hébergement"
     caption="Lien vers l'outil de vérification du cache"
     title="Vérification du cache"/>
 
@@ -137,7 +137,7 @@ d'accueil.
 
 <Image
     src="/img/docs/cpanel/o2switch/litespeed-resultat-verification-cache.png"
-    alt="Capture d'écran avec le résultat du test de la mise en cache litespeed"
+    alt="Capture d'écran avec le résultat du test de la mise en cache LiteSpeed"
     caption="Le résultat de l'outil de vérification de la mise en cache"
     title="Résultat de la mise en cache"/>
 
@@ -175,16 +175,16 @@ de vos visiteurs.
 
 ### Sous-domaines
 
-L'outil Litespeed LSCache tel que proposé dans cPanel n'est pas compatible avec les sous-domaines, vous ne pourrez pas
+L'outil LSCache tel que proposé dans cPanel n'est pas compatible avec les sous-domaines, vous ne pourrez pas
 l'activer dessus.
 
 ### CloudFlare ou autres CDN
 
-N'activez pas Cloudflare en complément de litespeed, cela causera des erreurs. En faisant cela, vous cumulez
+N'activez pas Cloudflare en complément de LiteSpeed, cela causera des erreurs. En faisant cela, vous cumulez
 plusieurs niveaux de caches et cela risque de bloquer le mécanisme interne de purge de cache.
 
  Il faut activer l'une ou l'autre de ces technologies mais pas les deux à la fois. Testez les deux, choisissez ce qui
  vous convient le mieux.
 
-Le support o2switch ne répondra pas aux problématiques de caches si vous avez Litespeed + CloudFlare activé en même
+Le support o2switch ne répondra pas aux problématiques de caches si vous avez LiteSpeed + CloudFlare activé en même
 temps, officiellement cela n'est pas supporté de notre côté.

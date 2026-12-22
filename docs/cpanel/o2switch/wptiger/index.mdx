@@ -42,7 +42,7 @@ WPTiger :
   * lister et analyser les requêtes SQL effectuées par le site sur le chargement d'une page
   * visualiser l'ordre et le temps d'exécution du code (Flamegraph) pour débuguer des problèmes de performances ou temps de chargement
   * activer rapidement un cache objet Redis
-  * activer rapidement le cache serveur Litespeed
+  * activer rapidement le cache serveur LiteSpeed
   * désactiver les crons natives de WordPress et les remplacer par le système de cron de l'hébergement à la place
   * changer l'adresse du site internet proprement (incluant les changements d'URL en base de données)
   * vider le cache de WordPress rapidement en 1 clic
@@ -595,19 +595,19 @@ automatiquement un cache objet Redis ou Memcached sur le site internet.
 
 Si vous choisissez Redis, alors l'outil va :
   * Créer une [instance privée de Redis](/cpanel/o2switch/redis) si ce n'est pas déjà fait avec l'outil Redis de l'hébergement
-  * Si vous avez déjà l'extension Litespeed qui est installé, l'outil va configurer le cache objet Redis dans l'extension
-  * Si l'extension Litespeed n'est pas installé alors l'outil va installer puis configurer l'extension WordPress [Redis Cache Object](https://fr.wordpress.org/plugins/redis-cache/)
+  * Si vous avez déjà l'extension LiteSpeed qui est installé, l'outil va configurer le cache objet Redis dans l'extension
+  * Si l'extension LiteSpeed n'est pas installé alors l'outil va installer puis configurer l'extension WordPress [Redis Cache Object](https://fr.wordpress.org/plugins/redis-cache/)
 
 Si vous choisisse Memcached, alors l'outil va :
   * Créer une [instance privée de Memcached](/cpanel/o2switch/memcached)
-  * Installer et configurer l'extension Litespeed pour WordPress avec le cache Memcached
+  * Installer et configurer l'extension LiteSpeed pour WordPress avec le cache Memcached
 
 #### Cache HTTP
 
 L'outil **Cache HTTP**  <span className="badge badge--warning">5</span> va activer le
-[cache serveur Litespeed](/cpanel/o2switch/litespeed-cache-webadc) sur votre site internet.
+[cache serveur LiteSpeed](/cpanel/o2switch/litespeed-cache-webadc) sur votre site internet.
 
-Puis l'outil va installer et activer l'extension [Litespeed](https://fr.wordpress.org/plugins/litespeed-cache/) pour
+Puis l'outil va installer et activer l'extension [LiteSpeed](https://fr.wordpress.org/plugins/litespeed-cache/) pour
 WordPress. C'est l'extension qui permet de piloter le fonctionnement du serveur de cache avec le site internet.
 
 #### Optimiser les tâches CRON
