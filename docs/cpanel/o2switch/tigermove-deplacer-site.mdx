@@ -1,7 +1,7 @@
 ---
-title: TigerMove, déplacer un site entre deux hébergements
-sidebar_label: TigerMove
-description: Avec TigerMove, déplacez un site internet, ses fichiers, ses bases de données, ses adresses e-mail et ses sous-domaines vers un autre hébergement o2switch.
+title: Tiger’Move, déplacer un site entre deux hébergements
+sidebar_label: Tiger’Move
+description: Avec Tiger’Move, déplacez un site internet, ses fichiers, ses bases de données, ses adresses e-mail et ses sous-domaines vers un autre hébergement o2switch.
 image: /img/docs/tools/o2switch-tigermove.png
 tags:
   - migration
@@ -9,9 +9,9 @@ tags:
   - email
 ---
 
-# Déplacer un site internet avec TigerMove
+# Déplacer un site internet avec Tiger’Move
 
-L'outil **TigerMove** est un outil exclusif, développé par o2switch, qui vous permet de déplacer un site internet
+L'outil **Tiger’Move** est un outil exclusif, développé par o2switch, qui vous permet de déplacer un site internet
 d'un compte d'hébergement o2switch vers un autre compte d'hébergement ou vers l'une de vos
 [lunes](/cpanel/o2switch/univers-web-sous-comptes).
 
@@ -21,13 +21,13 @@ les adresses e-mail, les sous-domaines, la zone DNS et les tâches planifiées (
 <PreviewToolCard tool='o2switch-tigermove' />
 
 :::info Offres compatibles
-L'outil TigerMove est disponible sur les offres Cloud et Pro. Il n'est pas disponible
+L'outil Tiger’Move est disponible sur les offres Cloud et Pro. Il n'est pas disponible
 sur l'offre Grow.
 :::
 
-## Fonctionnement de TigerMove
+## Fonctionnement de Tiger’Move
 
-L'outil TigerMove propose deux destinations :
+L'outil Tiger’Move propose deux destinations :
 
   * « **Une lune de ce compte** » permet d'isoler un site internet sur une lune associée à votre compte
     d'hébergement o2switch.
@@ -38,26 +38,31 @@ Dans les deux cas, un assistant vous guide en cinq étapes :
 
   1. **Site** : le choix du site internet à déplacer.
   2. **Destination** : le choix de la lune ou de l'autre compte o2switch.
-  3. **Contenu** : la sélection des éléments à déplacer, parmi ceux que TigerMove a détectés.
+  3. **Contenu** : la sélection des éléments à déplacer, parmi ceux que Tiger’Move a détectés.
   4. **Récapitulatif** : la vérification du transfert avant son lancement.
   5. **Lancement** : la copie des données, leur vérification puis la bascule du site internet.
+
+:::info Aucune suppression automatique
+Tiger’Move ne supprime aucune donnée du compte d'origine, sauf si vous le demandez vous-même. Une fois le déplacement
+terminé, un bouton de l'outil permet de valider la suppression des données à la source.
+:::
 
 Si vous préférez déplacer le site vous-même, ou si le site n'est pas hébergé chez o2switch, consultez le guide
 [Déplacer un site internet d'un hébergement à un autre](/guides/migrations/deplacer-site-hebergement-o2switch).
 
 ## Préparer le déplacement du site internet
 
-Rendez-vous dans l'outil **TigerMove**, disponible dans la rubrique « **Les outils exclusifs o2switch** » de votre interface cPanel.
+Rendez-vous dans l'outil **Tiger’Move**, disponible dans la rubrique « **Les outils exclusifs o2switch** » de votre interface cPanel.
 
   * <Badge text="1" type="primary" /> Sélectionnez le site internet que vous souhaitez déplacer.
   * <Badge text="2" type="primary" /> Choisissez « **Une lune de ce compte** » pour isoler le site sur votre hébergement ou « **Un autre compte o2switch** » pour le transférer vers un autre hébergement.
   * <Badge text="3" type="primary" /> Cliquez sur « **Préparer le déplacement** ».
 
-TigerMove analyse le site pour identifier les éléments qui lui sont associés. Vous pourrez vérifier le contenu du transfert avant de lancer le déplacement.
+Tiger’Move analyse le site pour identifier les éléments qui lui sont associés. Vous pourrez vérifier le contenu du transfert avant de lancer le déplacement.
 
 <Image
     src="/img/docs/cpanel/o2switch/tigermove-preparer-deplacement.webp"
-    alt="Formulaire de sélection du site internet et de sa destination dans TigerMove"
+    alt="Formulaire de sélection du site internet et de sa destination dans Tiger’Move"
     caption="Préparation du déplacement du site internet"
     title="Préparer le déplacement d'un site internet"/>
 
@@ -65,7 +70,7 @@ TigerMove analyse le site pour identifier les éléments qui lui sont associés.
 
 ### Sélectionner la lune de destination
 
-Si vous avez choisi « **Une lune de ce compte** », TigerMove vous propose les lunes associées à votre compte d'hébergement.
+Si vous avez choisi « **Une lune de ce compte** », Tiger’Move vous propose les lunes associées à votre compte d'hébergement.
 Si aucune de vos lunes ne convient, l'outil peut également créer une nouvelle lune pour accueillir le site internet.
 
 Sélectionnez la lune sur laquelle vous souhaitez héberger le site internet, puis cliquez sur « **Choisir le contenu** ».
@@ -78,7 +83,7 @@ Sélectionnez la lune sur laquelle vous souhaitez héberger le site internet, pu
 
 ### Sélectionner les éléments à déplacer
 
-TigerMove sélectionne par défaut les éléments qu'il a identifiés comme étant associés au site internet. Les fichiers du site et le nom de domaine sont systématiquement inclus dans le déplacement.
+Tiger’Move sélectionne par défaut les éléments qu'il a identifiés comme étant associés au site internet. Les fichiers du site et le nom de domaine sont systématiquement inclus dans le déplacement.
 
 Vérifiez que tous les éléments nécessaires au fonctionnement du site sont sélectionnés. Décochez uniquement ceux que vous souhaitez conserver sur le compte d'origine.
 
@@ -118,12 +123,12 @@ vers `blog.autre-domaine.fr`.
 :::
 
 :::info Détection de l'application
-L'outil TigerMove est en mesure d'identifier automatiquement les sites internet utilisant WordPress ou PrestaShop.
+L'outil Tiger’Move est en mesure d'identifier automatiquement les sites internet utilisant WordPress ou PrestaShop.
 Pour ces applications, les paramètres de connexion à la base de données sont adaptés automatiquement sur le compte
 de destination.
 
 Si votre site internet utilise une autre application, il est également possible de le déplacer à l'aide de
-TigerMove. Il faudra cependant sélectionner manuellement la base de données utilisée par le site internet,
+Tiger’Move. Il faudra cependant sélectionner manuellement la base de données utilisée par le site internet,
 si nécessaire, puis adapter la configuration du site sur le compte de destination.
 :::
 
@@ -147,19 +152,19 @@ Pour éviter de perdre ces données, mettez le site en maintenance pendant le d�
 
 Choisissez l'option adaptée à votre site :
 
-  * « **TigerMove s'en charge** » permet de confier la mise en maintenance à l'outil. Cette option est recommandée pour une boutique en ligne ou un site régulièrement mis à jour.
+  * « **Tiger’Move s'en charge** » permet de confier la mise en maintenance à l'outil. Cette option est recommandée pour une boutique en ligne ou un site régulièrement mis à jour.
   * « **Je m'en occupe** » vous permet d'utiliser votre propre mode de maintenance. Activez-le avant de lancer le déplacement.
   * « **Pas nécessaire** » permet de déplacer le site sans le mettre en maintenance. Cette option convient à un site vitrine dont le contenu ne sera pas modifié pendant le transfert.
 
 Cochez la case pour confirmer le détachement du nom de domaine du compte d'origine, puis cliquez sur « **Lancer le déplacement** ».
 
 Le nom de domaine sera détaché du compte d'origine puis publié sur la lune de destination. Les fichiers
-du site internet restent présents sur le compte d'origine tant que vous n'avez pas demandé leur suppression.
+du site internet restent présents sur le compte d'origine : Tiger’Move ne les supprime pas, sauf si vous le demandez.
 
 ### Suivre l'avancement et vérifier le déplacement
 
 Une fois le déplacement lancé, vous pouvez suivre son avancement depuis la rubrique « **Mes transferts** »
-de l'outil TigerMove.
+de l'outil Tiger’Move.
 
 Le déplacement du site internet est divisé en plusieurs étapes :
 
@@ -173,11 +178,11 @@ Lorsque le transfert passe au statut « **Terminé** », ouvrez le détail du tr
 
 <Image
     src="/img/docs/cpanel/o2switch/tigermove-verification-site.webp"
-    alt="Suivi du déplacement d'un site internet vers une lune dans l'outil TigerMove"
+    alt="Suivi du déplacement d'un site internet vers une lune dans l'outil Tiger’Move"
     caption="Vérifications après le déplacement du site internet"
     title="Vérification du site internet après son déplacement"/>
 
-Si TigerMove signale des points à vérifier dans la rubrique « **À vérifier sur votre site** », suivez les indications fournies pour chacun d'eux. Par exemple :
+Si Tiger’Move signale des points à vérifier dans la rubrique « **À vérifier sur votre site** », suivez les indications fournies pour chacun d'eux. Par exemple :
 
   * Si le [certificat HTTPS](/cpanel/securite/lets-encrypt-ssl-gratuit) n'était pas encore installé lors du contrôle, patientez quelques minutes puis vérifiez de nouveau l'accès au site en HTTPS.
   * Si la signature DKIM du domaine n'est pas valide, vérifiez-la depuis l'outil de [délivrabilité des e-mails](/cpanel/emails/delivrabilite-spf-dkim).
@@ -186,11 +191,11 @@ Vérifiez également le fonctionnement des services que vous avez déplacés, no
 
 Si vous avez activé vous-même le mode de maintenance, pensez à le désactiver une fois vos vérifications terminées.
 
-Attendez d'avoir vérifié le bon fonctionnement du site sur la lune avant de supprimer les données restées sur le compte d'origine. Depuis le compte d'origine, un bouton de l'outil TigerMove permet de valider cette suppression.
+Tiger’Move ne supprime rien automatiquement sur le compte d'origine. Attendez d'avoir vérifié le bon fonctionnement du site sur la lune, puis, si vous le souhaitez, demandez la suppression des données du compte d'origine : depuis ce compte, cliquez sur le bouton de l'outil prévu à cet effet et validez la suppression.
 
 ## Déplacer un site internet vers un autre hébergement o2switch
 
-L'outil TigerMove permet également de déplacer un site internet vers un autre compte d'hébergement o2switch.
+L'outil Tiger’Move permet également de déplacer un site internet vers un autre compte d'hébergement o2switch.
 
 Cela peut être utile si vous hébergez le site internet d'un client sur votre compte et que vous souhaitez
 lui transférer le site vers son propre compte d'hébergement o2switch. Si vous souhaitez lui confier l'ensemble
@@ -203,7 +208,7 @@ Le déplacement s'effectue à l'aide d'un **code de transfert à usage unique**.
 
 ### Préparer le transfert depuis le compte d'origine
 
-Depuis l'outil TigerMove du compte d'hébergement sur lequel se trouve le site internet :
+Depuis l'outil Tiger’Move du compte d'hébergement sur lequel se trouve le site internet :
 
   * Sélectionnez le site internet que vous souhaitez déplacer.
   * Sélectionnez « **Un autre compte o2switch** » comme destination.
@@ -212,13 +217,13 @@ Depuis l'outil TigerMove du compte d'hébergement sur lequel se trouve le site i
 De la même manière que pour un déplacement vers une lune, l'outil analyse le site internet et vous permet
 de sélectionner les différents éléments que vous souhaitez transférer.
 
-Après avoir sélectionné les éléments à déplacer et vérifié le récapitulatif du transfert, l'outil TigerMove
+Après avoir sélectionné les éléments à déplacer et vérifié le récapitulatif du transfert, l'outil Tiger’Move
 génère un code de transfert.
 
 Il suffit ensuite de transmettre ce code à la personne qui dispose du compte d'hébergement de destination.
 
 :::info Validité du code de transfert
-Le code généré par TigerMove est un code à usage unique et est valable 12 heures.
+Le code généré par Tiger’Move est un code à usage unique et est valable 12 heures.
 
 La date et l'heure d'expiration du code sont indiquées directement dans l'outil, au moment où vous le générez.
 
@@ -230,7 +235,7 @@ Vous avez également la possibilité d'annuler le transfert depuis cette page.
 
 ### Réceptionner le site internet sur le compte de destination
 
-Depuis l'interface cPanel du compte de destination, ouvrez l'outil **TigerMove**.
+Depuis l'interface cPanel du compte de destination, ouvrez l'outil **Tiger’Move**.
 
 Dans la rubrique « **Vous avez reçu un code de transfert ?** », renseignez le code fourni par la personne qui a préparé
 le transfert puis cliquez sur « **Voir le site** ».
