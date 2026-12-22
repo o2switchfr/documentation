@@ -85,7 +85,7 @@ nodejs:
 offres:
   label: "Offres et hébergement"
   permalink: /offres
-  description: "Les offres d'hébergement o2switch : caractéristiques de l'Offre Unique (Pro, Grow, Cloud), serveur dédié infogéré, domaine offert et engagement."
+  description: "Les offres d'hébergement o2switch : caractéristiques de l'Offre Unique (Pro., Grow., Cloud.), serveur dédié infogéré, domaine offert et engagement."
 
 pare-feu:
   label: "Pare-feu"
