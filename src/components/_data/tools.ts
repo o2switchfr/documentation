@@ -123,6 +123,14 @@ const cpanelTool = {
         to: '/cpanel/securite/status-certificat-ssl',
         offers: all_offers,
     },
+    'o2switch-tiger-cache': {
+        name:"Tiger Cache",
+        desc:"Permet d'activer un cache de pages avec OpenLiteSpeed sur un domaine ou un sous-domaine, sans changer d'adresse IP",
+        icon:"o2switch-tiger-cache",
+        cat: cpanelCategories.o2switch,
+        to: '/cpanel/o2switch/tiger-cache',
+        offers: all_offers,
+    },
     'o2switch-tiger-protect': {
         name:"TigerProtect",
         desc:"Permet de personnaliser les règles de sécurités en place l'hébergement web",

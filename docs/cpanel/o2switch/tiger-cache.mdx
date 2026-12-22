@@ -1,0 +1,206 @@
+---
+title: Tiger Cache, le cache de pages avec OpenLiteSpeed
+sidebar_label: Tiger Cache
+description: Tiger Cache active un cache de pages avec OpenLiteSpeed sur un domaine ou un sous-domaine, depuis le cPanel o2switch et sans changement d'adresse IP.
+tags:
+  - cache
+  - performances
+---
+
+# Tiger Cache, le cache de pages avec OpenLiteSpeed
+
+**Tiger Cache** est un système de cache d'o2switch qui s'applique à un domaine comme à un sous-domaine. Il s'active
+depuis le cPanel, sans changement d'adresse IP, et s'appuie sur **OpenLiteSpeed**, la version open source de
+LiteSpeed Web Server.
+
+<PreviewToolCard tool='o2switch-tiger-cache' />
+
+## Présentation
+
+Tiger Cache garde en mémoire les pages générées par PHP. Le serveur les renvoie ensuite sans relancer le site,
+ce qui réduit la charge et accélère l'affichage. Son fonctionnement est comparable à celui de
+[LiteSpeed LsCache](/cpanel/o2switch/litespeed-cache-webadc).
+
+Tiger Cache est géré directement au niveau du mutualisé. Vous n'avez pas accès aux réglages du serveur LiteSpeed.
+Vous choisissez le mode d'un domaine, vous vérifiez le cache et vous le remettez à zéro depuis le cPanel.
+Aucun réglage serveur n'est à faire.
+
+### Tiger Cache ou LiteSpeed LsCache
+
+Pour un site classique sur un domaine principal, LiteSpeed LsCache fonctionne très bien et Tiger Cache n'est pas
+nécessaire. Tiger Cache est surtout conseillé pour un **sous-domaine**, où c'est la solution la plus simple. C'est
+aussi la solution quand les DNS ne sont pas gérés chez o2switch.
+
+|                      | LiteSpeed LsCache                                                    | Tiger Cache                |
+|----------------------|----------------------------------------------------------------------|----------------------------|
+| Usage conseillé      | Site classique, domaine principal                                    | Sous-domaine               |
+| Sous-domaines        | Non compatible                                                       | Compatible                 |
+| Changement d'IP      | Oui, le domaine bascule sur une nouvelle IP                          | Non                        |
+| Propagation DNS      | Quelques heures, erreurs 503 possibles pendant la bascule            | Aucune                     |
+| DNS chez o2switch    | Recommandé                                                           | Non requis                 |
+
+## Activer Tiger Cache depuis le cPanel
+
+Tiger Cache se trouve dans le groupe « **Les outils exclusifs o2switch** » de la page d'accueil du cPanel.
+
+  1. Connectez-vous à votre cPanel.
+  2. Dans « **Les outils exclusifs o2switch** », cliquez sur « **Tiger Cache** ».
+  3. La page liste vos domaines. Chaque ligne affiche le serveur actuel du site dans un badge, par exemple « **Apache** ».
+  4. Repérez le domaine voulu.
+     * La barre « **Rechercher un domaine** » filtre la liste.
+     * Le bouton « **Afficher les sous-domaines spécifiques** » ajoute les sous-domaines.
+     * Le sélecteur en haut à droite règle le nombre de lignes par page.
+  5. Cliquez sur « **Activer OpenLitespeed** » sur la ligne du domaine, ou sur la flèche à droite du bouton pour choisir le mode.
+  6. L'activation prend quelques secondes. Une confirmation s'affiche en haut à droite de l'écran et le badge du domaine change.
+
+<Image
+    src="/img/docs/cpanel/o2switch/tiger-cache-liste-domaines.webp"
+    alt="Liste des domaines dans Tiger Cache, avec le menu des modes, le bouton de vérification et le bouton de remise à zéro"
+    caption="Liste des domaines de l'outil Tiger Cache"
+    title="Liste des domaines de Tiger Cache"/>
+
+<Badge text="1" type="danger" /> La flèche à droite du bouton « **Activer OpenLitespeed** » ouvre un menu de trois choix :
+
+| Choix du menu                             | Effet                           |
+|-------------------------------------------|---------------------------------|
+| « **Configurer OpenLitespeed** »          | Mode OpenLiteSpeed seul         |
+| « **Configurer OpenLitespeed & Apache** » | Mode Apache + OpenLiteSpeed     |
+| « **Configurer Apache** »                 | Apache seul, sans OpenLiteSpeed |
+
+<Badge text="2" type="danger" /> Le bouton en forme de liste à cocher vérifie le cache du domaine.
+
+<Badge text="3" type="danger" /> La flèche circulaire rouge remet le cache à zéro, ce qui désactive Tiger Cache sur le domaine.
+
+Pour désactiver Tiger Cache, cliquez sur le bouton de remise à zéro de la ligne du domaine.
+
+## Les deux modes
+
+Tiger Cache propose deux modes. Ils se distinguent par la lecture du fichier `.htaccess`.
+
+|                                                  | OpenLiteSpeed seul                                              | Apache + OpenLiteSpeed                              |
+|--------------------------------------------------|-----------------------------------------------------------------|-----------------------------------------------------|
+| Règles de réécriture du `.htaccess` (`RewriteRule`) | Prises en compte                                             | Prises en compte                                    |
+| Autres directives du `.htaccess`                 | Ignorées                                                        | Prises en compte                                    |
+| Action requise                                   | Aucune                                                          | Ajouter un bloc en haut du `.htaccess`              |
+| Convient à                                       | Sites dont le `.htaccess` ne contient que des règles de réécriture | Sites qui s'appuient sur d'autres directives Apache |
+
+### Mode OpenLiteSpeed seul
+
+OpenLiteSpeed traite seul les requêtes. Les règles de réécriture d'URL du `.htaccess` fonctionnent. Les autres
+directives sont ignorées. Ce mode est le plus simple : rien n'est à configurer après l'activation.
+
+### Mode Apache + OpenLiteSpeed
+
+Apache et OpenLiteSpeed fonctionnent ensemble. Le `.htaccess` est lu en entier, à une condition : ajouter un petit
+bloc de texte en haut du fichier, comme expliqué dans la section suivante.
+
+### Choisir son mode
+
+Choisissez le mode selon l'usage que le site fait du `.htaccess`.
+
+| Votre situation                                                                                   | Mode conseillé                                    |
+|---------------------------------------------------------------------------------------------------|---------------------------------------------------|
+| Le `.htaccess` ne contient que des règles de réécriture, ou rien                                  | OpenLiteSpeed seul                                |
+| Le `.htaccess` contient d'autres directives Apache (accès, protection de répertoire, en-têtes)    | Apache + OpenLiteSpeed                            |
+| Site migré avec un `.htaccess` complet à conserver tel quel                                       | Apache + OpenLiteSpeed                            |
+| Vous n'êtes pas sûr                                                                               | Apache + OpenLiteSpeed, puis testez le mode seul  |
+
+Si le site se comporte différemment après l'activation (accès qui n'est plus bloqué, en-tête absent), c'est presque
+toujours une directive du `.htaccess` qui n'est plus lue. Passez alors en mode Apache + OpenLiteSpeed.
+
+## Le fichier .htaccess selon le mode
+
+En mode OpenLiteSpeed seul, seules les règles de réécriture du `.htaccess` sont lues. En mode Apache + OpenLiteSpeed,
+tout le fichier est lu, à condition de commencer par un bloc d'activation.
+
+### Ajouter le bloc dans le .htaccess
+
+Le bloc se place tout en haut du fichier. Il précise l'édition utilisée.
+
+  1. Ouvrez le [Gestionnaire de fichiers](/cpanel/fichiers/gestionnaire-fichiers-web) du cPanel, ou connectez-vous en FTP.
+  2. Ouvrez le `.htaccess` à la racine du site. Activez l'affichage des fichiers cachés si besoin.
+  3. Collez le bloc ci-dessous en première ligne du fichier, avant les règles existantes.
+  4. Enregistrez.
+
+```apacheconf
+# o2s OLS+Apache : LSCWP doit voir LiteSpeed
+<IfModule mod_env.c>
+SetEnv LSWS_EDITION Openlitespeed
+SetEnv X-LSCACHE on
+</IfModule>
+```
+
+Les deux lignes `SetEnv` font passer Apache pour OpenLiteSpeed. Sans elles, l'extension LiteSpeed Cache pour WordPress croit
+tourner sous Apache et affiche l'avertissement « LSCache caching functions on this page are currently unavailable ».
+
+Le répertoire du site doit autoriser le `.htaccess` à définir l'environnement (`AllowOverride All`). Chez o2switch,
+ce réglage est déjà en place.
+
+### Pourquoi cette différence
+
+C'est la limite connue d'OpenLiteSpeed : il ne sait lire que les règles de réécriture d'URL (`mod_rewrite`) d'un
+`.htaccess`. Il ignore les autres directives, comme les contrôles d'accès (`Order`, `Deny`, `Require`) ou les réglages
+Apache. Apache, lui, comprend l'ensemble du fichier.
+
+### Bonnes pratiques
+
+  * Faites une copie du `.htaccess` avant de le modifier.
+  * Ne laissez pas de directives inutiles : en mode OpenLiteSpeed seul, celles qui ne sont pas des règles de
+    réécriture sont ignorées sans message d'erreur.
+  * Après une modification, remettez le cache à zéro puis testez les redirections dans une fenêtre de navigation privée.
+
+## Compatibilité avec les autres caches
+
+:::danger Un seul cache de page à la fois
+N'utilisez jamais deux systèmes de cache de page en même temps. Les couches se contredisent et la purge automatique
+cesse de fonctionner.
+:::
+
+| Combinaison                                                                          | Statut                                    |
+|--------------------------------------------------------------------------------------|-------------------------------------------|
+| Tiger Cache + LiteSpeed LsCache                                                      | Interdit                                  |
+| Tiger Cache + extension de cache de page (WP Rocket, W3 Total Cache, WP Super Cache) | Interdit                                  |
+| Tiger Cache + cache Cloudflare                                                       | Incompatible                              |
+| Tiger Cache + [Redis](/cpanel/o2switch/redis) ou [Memcached](/cpanel/o2switch/memcached) (cache d'objets) | Possible, indiqué pour les sites e-commerce |
+| LiteSpeed LsCache + [XtremCache](/cpanel/o2switch/xtremcache-varnish)                | Impossible, ne s'activent pas ensemble    |
+
+L'extension LiteSpeed Cache pour WordPress s'installe manuellement avec Tiger Cache. Certains de ses réglages ne
+fonctionnent pas avec OpenLiteSpeed.
+
+## Vérifier le cache
+
+Dans la liste de Tiger Cache, le premier bouton à droite du domaine (la liste à cocher) vérifie le cache. Le badge à
+côté du domaine indique le serveur du site : il affiche « **Apache** » avant l'activation et change une fois
+Tiger Cache activé.
+
+Vous pouvez aussi contrôler les en-têtes de la page. Interrogez directement l'URL finale de la page, deux fois de suite :
+
+```bash
+curl -sI https://www.votre-domaine.fr/ | grep -i x-litespeed-cache
+curl -sI https://www.votre-domaine.fr/ | grep -i x-litespeed-cache
+```
+
+La première réponse affiche en général `miss`, la seconde `hit`. Un `hit` confirme que la page vient du cache.
+L'en-tête renvoyé par Tiger Cache est `x-litespeed-cache`.
+
+:::warning Attention aux redirections
+Si le domaine redirige de `www` vers le domaine principal, ou l'inverse, la page qui redirige n'est pas servie
+depuis le cache. Testez l'URL vers laquelle la redirection mène, jamais l'URL de départ.
+
+Si l'en-tête reste absent sur la page finale, vérifiez le mode choisi et qu'aucun autre système de cache n'est actif.
+:::
+
+## Dépannage
+
+  * **Une directive du `.htaccess` n'a plus d'effet.** Le site est en mode OpenLiteSpeed seul et la directive n'est
+    pas une règle de réécriture. Passez en mode Apache + OpenLiteSpeed et ajoutez le bloc.
+  * **Le `.htaccess` est modifié sans effet.** Vérifiez le mode, puis la présence du bloc en haut du fichier.
+    Remettez ensuite le cache à zéro et testez en navigation privée.
+  * **Une page modifiée s'affiche encore à l'ancienne.** La page est servie depuis le cache. Remettez le cache à zéro
+    depuis la liste de Tiger Cache.
+  * **L'en-tête `x-litespeed-cache` est absent.** Testez l'URL finale après redirection (`www` ou domaine principal).
+    Vérifiez aussi qu'un seul système de cache est actif.
+  * **Le site se comporte de façon étrange.** Cherchez un deuxième cache de page : LsCache, extension WordPress,
+    Cloudflare.
+  * **Un sous-domaine n'apparaît pas dans la liste.** Cliquez sur « **Afficher les sous-domaines spécifiques** » ou
+    utilisez la recherche.
