@@ -8,7 +8,7 @@ tags:
   - cache
 ---
 
-# xtremCache, le cache HTTP Varnish
+# XtremCache, le cache HTTP Varnish
 
 L'outil **XtremCache** est un outil qui permet d'**améliorer la vitesse de chargement de votre site internet** grâce à
 l'activation d'un mécanisme de cache HTTP avancé, configuré directement au niveau du serveur web : **Varnish**.
@@ -140,9 +140,9 @@ Différentes actions sont possibles pour chaque nom de domaine listé :
     * Le bouton `Désactiver` permet de désactiver temporairement le cache, le temps de faire un test par exemple. Le
       cache peut être réactivé très rapidement, sans coupure.
     * Le bouton `Remettre à zéro` enlève toutes les personnalisations effectuées sur le domaine, comme le cache mais
-      également ipxtender (les deux outils étant compatibles l'un avec l'autre)
+      également ipXtender (les deux outils étant compatibles l'un avec l'autre)
 
-L'outil `xtremCache` est compatible avec l'outil [ipXtender](/cpanel/o2switch/ipxtender-hebergement-multi-ips).
+L'outil `XtremCache` est compatible avec l'outil [ipXtender](/cpanel/o2switch/ipxtender-hebergement-multi-ips).
 
 ### Activer le cache 
 
@@ -304,8 +304,8 @@ Pour purger le cache depuis cPanel, il suffit de cliquer sur le bouton **Vider l
 de l'outil. 
 
 <Image src="/img/docs/cpanel/o2switch/xtremcache-vider-cache.png" 
-    alt="Capture d'écran de la page d'accueil de xtremcache montrant le bouton de purge de cache" 
-    caption="Bouton pour vider le cache xtremcache d'un domaine" 
+    alt="Capture d'écran de la page d'accueil de XtremCache montrant le bouton de purge de cache" 
+    caption="Bouton pour vider le cache XtremCache d'un domaine" 
     title="Bouton de purge de cache" />
 
 ### Purger manuellement ou depuis un script 
@@ -405,7 +405,7 @@ L'outil affiche également un retour HTML simple, le message varie légèrement 
 
 ## Erreurs courantes 
 
-Ci-dessous la liste des erreurs courantes et solutions en rapport avec l'outil xtremCache.
+Ci-dessous la liste des erreurs courantes et solutions en rapport avec l'outil XtremCache.
 
 ### Erreurs 502 
 
@@ -485,7 +485,7 @@ RewriteRule ^(.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 ### SSL non détecté 
 
 
-Dans certains cas, l'outil `xtremCache` ou même `ipXtender` ne détecte pas correctement le certificat SSL lié au nom 
+Dans certains cas, l'outil `XtremCache` ou même `ipXtender` ne détecte pas correctement le certificat SSL lié au nom 
 de domaine à personnaliser. 
 
 Cela arrive lorsque le **certificat SSL n'est pas installé correctement** sur l'hébergement.
@@ -501,10 +501,10 @@ Cela peut être fait de deux manières différentes :
 
 ### CloudFlare ou autres CDN
 
-**N'activez pas Cloudflare** en complément d'xtremCache, cela est inutile et contre productif. En faisant cela, vous
-cumulez **plusieurs niveaux de caches** et cela va bloquer le mécanisme interne de purge d'xtremcache. 
+**N'activez pas Cloudflare** en complément d'XtremCache, cela est inutile et contre productif. En faisant cela, vous
+cumulez **plusieurs niveaux de caches** et cela va bloquer le mécanisme interne de purge d'XtremCache. 
 
-Au niveau d'xtremCache il n'y a pas de réglage de compatibilité avec CloudFlare. Il faut activer l'une ou l'autre de ces
+Au niveau d'XtremCache il n'y a pas de réglage de compatibilité avec CloudFlare. Il faut activer l'une ou l'autre de ces
 technologies mais **pas les deux à la fois**. Testez les deux, choisissez ce qui vous convient le mieux. 
 
 ### Sous-domaines 
