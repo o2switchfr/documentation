@@ -90,7 +90,7 @@ offres:
 pare-feu:
   label: "Pare-feu"
   permalink: /pare-feu
-  description: "Le pare-feu de l'hébergement o2switch : liste blanche SSH, blocage d'adresses IP, Tiger Protect, ModSecurity et accès des robots d'IA."
+  description: "Le pare-feu de l'hébergement o2switch : liste blanche SSH, blocage d'adresses IP, TigerProtect, ModSecurity et accès des robots d'IA."
 
 performances:
   label: "Performances et ressources"
@@ -110,7 +110,7 @@ python-ruby:
 securite:
   label: "Sécurité"
   permalink: /securite
-  description: "Sécuriser votre hébergement o2switch : authentification à deux facteurs, antivirus Imunify, ModSecurity, Tiger Protect, blocage d'IP et jetons d'API."
+  description: "Sécuriser votre hébergement o2switch : authentification à deux facteurs, antivirus Imunify, ModSecurity, TigerProtect, blocage d'IP et jetons d'API."
 
 ssh:
   label: "SSH, Git et tâches cron"
@@ -140,5 +140,5 @@ transfert-domaine:
 wordpress:
   label: "WordPress"
   permalink: /wordpress
-  description: "Installer et gérer WordPress chez o2switch : installation avec Softaculous, outils WP Tiger, HTTPS, changement d'adresse, WP-CLI et migration."
+  description: "Installer et gérer WordPress chez o2switch : installation avec Softaculous, outils WPTiger, HTTPS, changement d'adresse, WP-CLI et migration."
 
