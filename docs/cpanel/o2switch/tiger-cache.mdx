@@ -19,19 +19,19 @@ LiteSpeed Web Server.
 
 TigerCache garde en mémoire les pages générées par PHP. Le serveur les renvoie ensuite sans relancer le site,
 ce qui réduit la charge et accélère l'affichage. Son fonctionnement est comparable à celui de
-[LiteSpeed LsCache](/cpanel/o2switch/litespeed-cache-webadc).
+[LSCache](/cpanel/o2switch/litespeed-cache-webadc).
 
 TigerCache est géré directement au niveau du mutualisé. Vous n'avez pas accès aux réglages du serveur LiteSpeed.
 Vous choisissez le mode d'un domaine, vous vérifiez le cache et vous le remettez à zéro depuis le cPanel.
 Aucun réglage serveur n'est à faire.
 
-### TigerCache ou LiteSpeed LsCache
+### TigerCache ou LSCache
 
-Pour un site classique sur un domaine principal, LiteSpeed LsCache fonctionne très bien et TigerCache n'est pas
+Pour un site classique sur un domaine principal, LSCache fonctionne très bien et TigerCache n'est pas
 nécessaire. TigerCache est surtout conseillé pour un **sous-domaine**, où c'est la solution la plus simple. C'est
 aussi la solution quand les DNS ne sont pas gérés chez o2switch.
 
-|                      | LiteSpeed LsCache                                                    | TigerCache                |
+|                      | LSCache                                                              | TigerCache                |
 |----------------------|----------------------------------------------------------------------|----------------------------|
 | Usage conseillé      | Site classique, domaine principal                                    | Sous-domaine               |
 | Sous-domaines        | Non compatible                                                       | Compatible                 |
@@ -158,11 +158,11 @@ cesse de fonctionner.
 
 | Combinaison                                                                          | Statut                                    |
 |--------------------------------------------------------------------------------------|-------------------------------------------|
-| TigerCache + LiteSpeed LsCache                                                      | Interdit                                  |
+| TigerCache + LSCache                                                                | Interdit                                  |
 | TigerCache + extension de cache de page (WP Rocket, W3 Total Cache, WP Super Cache) | Interdit                                  |
 | TigerCache + cache Cloudflare                                                       | Incompatible                              |
 | TigerCache + [Redis](/cpanel/o2switch/redis) ou [Memcached](/cpanel/o2switch/memcached) (cache d'objets) | Possible, indiqué pour les sites e-commerce |
-| LiteSpeed LsCache + [XtremCache](/cpanel/o2switch/xtremcache-varnish)                | Impossible, ne s'activent pas ensemble    |
+| LSCache + [XtremCache](/cpanel/o2switch/xtremcache-varnish)                          | Impossible, ne s'activent pas ensemble    |
 
 L'extension LiteSpeed Cache pour WordPress s'installe manuellement avec TigerCache. Certains de ses réglages ne
 fonctionnent pas avec OpenLiteSpeed.
@@ -200,7 +200,7 @@ Si l'en-tête reste absent sur la page finale, vérifiez le mode choisi et qu'au
     depuis la liste de TigerCache.
   * **L'en-tête `x-litespeed-cache` est absent.** Testez l'URL finale après redirection (`www` ou domaine principal).
     Vérifiez aussi qu'un seul système de cache est actif.
-  * **Le site se comporte de façon étrange.** Cherchez un deuxième cache de page : LsCache, extension WordPress,
+  * **Le site se comporte de façon étrange.** Cherchez un deuxième cache de page : LSCache, extension WordPress,
     Cloudflare.
   * **Un sous-domaine n'apparaît pas dans la liste.** Cliquez sur « **Afficher les sous-domaines spécifiques** » ou
     utilisez la recherche.
