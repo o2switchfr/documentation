@@ -1,64 +1,45 @@
 {
-  "name": "my-website",
-  "version": "0.0.0",
+  "name": "o2switch-documentation",
   "private": true,
+  "type": "module",
   "scripts": {
-    "docusaurus": "docusaurus",
-    "start": "docusaurus start",
-    "build": "docusaurus build",
-    "swizzle": "docusaurus swizzle",
-    "deploy": "docusaurus deploy",
-    "clear": "docusaurus clear",
-    "serve": "docusaurus serve",
-    "write-translations": "docusaurus write-translations",
-    "write-heading-ids": "docusaurus write-heading-ids",
-    "typecheck": "tsc",
-    "test": "node --test tests/*.test.mjs"
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "typecheck": "nuxt typecheck",
+    "test": "node --test \"scripts/**/*.test.mjs\" \"tests/**/*.test.mjs\"",
+    "check:links": "node scripts/quality/check-links.mjs"
   },
   "dependencies": {
-    "@docusaurus/core": "^3.9.0",
-    "@docusaurus/faster": "^3.9.0",
-    "@docusaurus/plugin-content-pages": "^3.9.0",
-    "@docusaurus/plugin-ideal-image": "^3.9.0",
-    "@docusaurus/plugin-sitemap": "^3.9.0",
-    "@docusaurus/preset-classic": "^3.9.0",
-    "@easyops-cn/docusaurus-search-local": "^0.55.3",
-    "@fortawesome/fontawesome-svg-core": "^7.2.0",
-    "@fortawesome/free-solid-svg-icons": "^7.2.0",
-    "@fortawesome/react-fontawesome": "^3.3.0",
-    "@mdx-js/react": "^3.0.0",
-    "clsx": "^2.0.0",
-    "docusaurus-plugin-sass": "^0.2.6",
-    "lunr": "^2.3.9",
-    "lunr-languages": "^1.24.0",
-    "plugin-image-zoom": "github:flexanalytics/plugin-image-zoom",
-    "prism-react-renderer": "^2.4.0",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-lite-youtube-embed": "^3.5.0",
-    "react-medium-image-zoom": "^5.4.1",
-    "sass": "^1.98.0"
+    "@iconify-json/lucide": "^1.2.152",
+    "@iconify-json/simple-icons": "^1.2.101",
+    "@iconify-json/tabler": "^1.2.46",
+    "@iconify-json/vscode-icons": "^1.2.96",
+    "@nuxt/content": "^3.16.2",
+    "@nuxt/image": "^2.2.1",
+    "@nuxt/ui": "^4.12.0",
+    "@nuxtjs/mdc": "^0.23.3",
+    "@takumi-rs/core": "^2.19.0",
+    "@vueuse/core": "^14.4.0",
+    "minisearch": "^7.2.0",
+    "nuxt": "^4.7.1",
+    "nuxt-llms": "0.3.1",
+    "nuxt-og-image": "^7.0.7",
+    "tailwindcss": "^4.3.5",
+    "ufo": "^1.6.4",
+    "unist-util-visit": "^5.2.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "^3.9.0",
-    "@docusaurus/tsconfig": "^3.9.0",
-    "@docusaurus/types": "^3.9.0",
-    "fontaine": "^0.8.0",
-    "typescript": "~5.5.2"
-  },
-  "browserslist": {
-    "production": [
-      ">0.5%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 3 chrome version",
-      "last 3 firefox version",
-      "last 5 safari version"
-    ]
-  },
-  "engines": {
-    "node": ">=20.0"
+    "@nuxt/eslint": "^1.17.0",
+    "@types/node": "^24.19.2",
+    "eslint": "^10.14.0",
+    "eslint-plugin-better-tailwindcss": "^4.10.0",
+    "typescript": "^6.0.3",
+    "vue-tsc": "^3.3.14",
+    "yaml": "^2.9.1"
   }
 }

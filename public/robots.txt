@@ -1,0 +1,7 @@
+User-Agent: *
+Allow: /
+Disallow: /tags/*
+Disallow: /search*
+Disallow: /*?*q=
+
+Sitemap: https://faq.o2switch.fr/sitemap.xml
