@@ -2,10 +2,9 @@
 
 <img alt="Tigrou, la mascotte o2switch" src="public/img/illustration/librarian-tiger.svg" width="300" />
 
-La nouvelle version de la [documentation o2switch](https://faq.o2switch.fr/), construite avec
-[Nuxt](https://nuxt.com), [Nuxt Content](https://content.nuxt.com) et [Nuxt UI](https://ui.nuxt.com). Le site est
-entièrement statique. Il reprend le contenu et les adresses de l'ancienne documentation Docusaurus
-([o2switchfr/documentation](https://github.com/o2switchfr/documentation)).
+La [documentation o2switch](https://faq.o2switch.fr/) : outils cPanel, noms de domaine, emails, espace client et
+guides. C'est un site entièrement statique, construit avec [Nuxt](https://nuxt.com),
+[Nuxt Content](https://content.nuxt.com) et [Nuxt UI](https://ui.nuxt.com).
 
 - [Lancer le projet](#lancer-le-projet)
 - [Participer](#participer)
@@ -19,8 +18,8 @@ Il faut [Node.js](https://nodejs.org/fr/download) 24 et **npm uniquement** (ni p
 fait foi).
 
 ```bash
-git clone git@github.com:mattrbdr/o2-newdoc.git
-cd o2-newdoc
+git clone git@github.com:o2switchfr/documentation.git
+cd documentation
 npm install
 npm run dev        # http://localhost:3000
 ```
@@ -30,7 +29,9 @@ génération et les tests sur le site produit révèlent des erreurs invisibles 
 
 ## Participer
 
-Le travail se fait sur `develop`. `main` reçoit ce qui est prêt à être publié.
+Proposez vos changements par une pull request vers `main`. La fusion dans `main` met le site en ligne.
+
+Chaque page a un lien « Corriger cette page » qui ouvre directement son fichier.
 
 ### Où ranger les fichiers
 
@@ -154,6 +155,7 @@ ignorés tant que `npm run generate` n'a pas tourné, et lisent l'ancien résult
 | `content`, `tags`, `scripts/quality/checks` | Descriptions, textes alternatifs, titres uniques, pages orphelines, images inutilisées, tags |
 | `search`, `list`, `suggestions` | Résultats, regroupement et suggestions de la recherche |
 | `navigation`, `article` | Barre latérale, pages précédente et suivante, pages de tags |
+| `search-actions`, `sitemap`, `source-url` | Raccourcis de la recherche, plan du site, lien vers la source |
 | `admonitions`, `figure`, `zoom` | Rendu des encadrés et des images |
 
 Les anomalies de contenu déjà connues sont listées dans `tests/fixtures/` : seule une nouvelle anomalie fait échouer.
@@ -162,17 +164,19 @@ Après correction, mettez la liste à jour avec `UPDATE_BASELINE=1 npm test`.
 ## Architecture
 
 ```
-app/              application Nuxt : pages, composants, thème (orange #FF6918, bleu nuit, Sora)
+app/              application Nuxt : pages, composants, thème (orange #F9581D, bleu nuit, Sora)
   components/content/   composants utilisables dans le Markdown
 content/          pages en Markdown
 public/           images et polices
-server/routes/    index de recherche, produit à la génération
-shared/           moteur de recherche et offres cPanel, sans dépendance à Nuxt
+server/routes/    index de recherche et sitemap, produits à la génération
+shared/           recherche, offres cPanel et sitemap, sans dépendance à Nuxt
 scripts/          qualité du contenu et mesures de performance
 tests/            tests du contenu et du site généré
 ```
 
-La recherche donne un résultat par page, tolère les fautes de frappe et ignore les accents. Les images sont servies en WebP et le moteur de recherche n'est chargé
+La recherche donne un résultat par page, tolère les fautes de frappe et ignore les accents.
+Sur le résultat sélectionné, maintenir Ctrl (ou ⌘) propose de l'ouvrir dans un nouvel onglet ou de le copier.
+Les images sont servies en WebP et le moteur de recherche n'est chargé
 qu'à la première utilisation.
 
 ## Copyright
@@ -181,6 +185,3 @@ Tout le contenu de la documentation o2switch est protégé et n'est pas libre de
 pour créer un autre site, images, captures d'écran et illustrations comprises.
 
 En contribuant à cette documentation, vous cédez vos droits d'auteur et acceptez que le contenu soit publié en ligne.
-
-L'application est partie du modèle Nuxt UI Docs, distribué sous [licence MIT](LICENSE). Cette licence ne couvre pas le
-contenu de la documentation.
