@@ -5,7 +5,6 @@ Note interne : pages à compléter, sujets à documenter et idées. Cochez une l
 - [Cache LiteSpeed](#cache-litespeed)
 - [Espace client](#espace-client)
 - [Emails](#emails)
-- [Après la mise en ligne](#après-la-mise-en-ligne)
 
 ## Cache LiteSpeed
 
@@ -46,9 +45,3 @@ l'activation, le test du cache et les erreurs courantes.
 
 - [ ] Expliquer la gestion des identités.
 - [ ] Expliquer l'ajout d'une signature.
-
-## Après la mise en ligne
-
-- [ ] Essayer les raccourcis de la recherche au clavier sur macOS et Firefox.
-- [ ] Vérifier sur le site en ligne les redirections, la page 404 et le sitemap.
-- [ ] Contrôler les liens externes avec `npm run check:links`.

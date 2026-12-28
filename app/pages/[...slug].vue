@@ -49,7 +49,20 @@ const breadcrumb = computed<BreadcrumbItem[]>(() => [
   }))
 ])
 
-defineOgImage('Docs', { title, description, headline: breadcrumb.value.at(-1)?.label })
+// Données structurées : fil d'Ariane et article, pour les moteurs de recherche.
+useSchemaOrg([
+  defineBreadcrumb({
+    // Un dossier sans page n'a pas d'adresse : il n'est pas annoncé aux moteurs de recherche.
+    itemListElement: breadcrumb.value.flatMap(link => link.to ? [{ name: String(link.label), item: String(link.to) }] : [])
+  }),
+  defineArticle({
+    headline: title,
+    description,
+    dateModified: page.value?.updatedAt
+  })
+])
+
+defineOgImage('Docs', { title, headline: breadcrumb.value.at(-1)?.label })
 
 const updatedAt = computed(() => page.value?.updatedAt
   ? new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' }).format(new Date(page.value.updatedAt))

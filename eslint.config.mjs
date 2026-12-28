@@ -27,5 +27,13 @@ export default withNuxt(
         '^spriteicon_img$'
       ] }]
     }
+  },
+  {
+    // La règle de nuxt-link-checker ne connaît pas les pages issues de content/ : elle signale des liens corrects.
+    // Les liens sont contrôlés au build, sur le site produit (linkChecker dans nuxt.config.ts).
+    rules: {
+      'link-checker/valid-route': 'off',
+      'link-checker/valid-sitemap-link': 'off'
+    }
   }
 )

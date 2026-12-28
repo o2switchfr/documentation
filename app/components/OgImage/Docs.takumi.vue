@@ -6,53 +6,45 @@ defineOptions({
 defineProps<{
   headline?: string
   title?: string
-  description?: string
 }>()
 </script>
 
 <template>
   <div
-    class="w-full h-full flex bg-[#102237] relative overflow-hidden"
-    data-theme="dark"
+    class="w-full h-full flex relative overflow-hidden bg-[#faf7f1]"
+    data-theme="light"
   >
-    <div class="absolute top-0 left-0 w-1.5 h-full bg-[#f9581d]" />
+    <img
+      src="/brand/o2switch-logo-light-bg.svg"
+      alt="o2switch"
+      width="231"
+      height="52"
+      class="absolute left-20 top-18"
+    >
+    <span class="absolute right-20 top-22 text-2xl font-semibold text-[#5c6b80]">faq.o2switch.fr</span>
 
-    <div class="flex flex-col justify-between flex-1 px-20 py-16">
-      <div />
+    <div class="absolute left-20 bottom-22 flex flex-col gap-5 w-[1010px]">
+      <!-- « Accueil » (pages de rubrique) n'apprend rien : pas de libellé dans ce cas. -->
+      <span
+        v-if="headline && headline !== 'Accueil'"
+        class="text-[28px] font-semibold text-[#c84210]"
+      >
+        {{ headline }}
+      </span>
 
-      <div class="flex flex-col gap-5">
-        <span
-          v-if="headline"
-          class="text-2xl font-medium text-[#f9581d]"
-        >
-          {{ headline }}
-        </span>
-
-        <h1
-          v-if="title"
-          class="text-6xl font-bold text-[#faf7f1]"
-        >
-          {{ title }}
-        </h1>
-
-        <p
-          v-if="description"
-          class="text-3xl/11 text-[#a8b2bf]"
-          :style="{ lineClamp: 2, textOverflow: 'ellipsis' }"
-        >
-          {{ description }}
-        </p>
-      </div>
-
-      <div class="flex items-center gap-4">
-        <div class="flex text-3xl font-bold text-[#faf7f1]">
-          <span>o</span>
-          <span class="text-[#f9581d]">2</span>
-          <span>switch</span>
-        </div>
-        <div class="h-px flex-1 bg-[#1c3350]" />
-        <span class="text-xl text-[#a8b2bf]">faq.o2switch.fr</span>
-      </div>
+      <h1
+        v-if="title"
+        class="text-[64px]/[74px] font-extrabold tracking-tight text-[#102237]"
+        :style="{ lineClamp: 3, textOverflow: 'ellipsis' }"
+      >
+        {{ title }}
+      </h1>
     </div>
+
+    <!-- Liseré aux couleurs du site : bleu nuit, bleu, cyan. -->
+    <div
+      class="absolute left-0 bottom-0 w-full h-[18px]"
+      :style="{ backgroundImage: 'linear-gradient(90deg, #102237 0%, #2570e1 55%, #0fa8c8 100%)' }"
+    />
   </div>
 </template>

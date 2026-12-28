@@ -2,6 +2,7 @@
 import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { TAGS } from './app/utils/tags'
+import { LLMS_GUIDE } from './shared/llms-guide'
 
 /** URLs de toutes les pages du contenu (préfixes numériques retirés), avec le slash final canonique. */
 function contentRoutes(dir = join(import.meta.dirname, 'content'), base = ''): string[] {
@@ -20,6 +21,8 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@nuxt/content',
     'nuxt-og-image',
+    'nuxt-schema-org',
+    'nuxt-link-checker',
     'nuxt-llms'
   ],
 
@@ -36,7 +39,9 @@ export default defineNuxtConfig({
 
   site: {
     url: 'https://faq.o2switch.fr',
-    name: 'Documentation o2switch'
+    name: 'Documentation o2switch',
+    defaultLocale: 'fr',
+    trailingSlash: true
   },
 
   content: {
@@ -106,6 +111,14 @@ export default defineNuxtConfig({
     quality: 80
   },
 
+  // Rapport écrit au build (.output/nuxt-link-checker-report.md). Sans appel réseau : les liens externes restent
+  // contrôlés par `npm run check:links`.
+  linkChecker: {
+    failOnError: false,
+    fetchRemoteUrls: false,
+    report: { markdown: true }
+  },
+
   llms: {
     domain: 'https://faq.o2switch.fr',
     title: 'Documentation o2switch',
@@ -115,6 +128,7 @@ export default defineNuxtConfig({
       description: 'L\'intégralité de la documentation de l\'hébergeur web o2switch.'
     },
     sections: [
+      ...LLMS_GUIDE,
       { title: 'Hébergement web', contentCollection: 'docs', contentFilters: [{ field: 'path', operator: 'LIKE', value: '/cpanel%' }] },
       { title: 'Nom de domaine', contentCollection: 'docs', contentFilters: [{ field: 'path', operator: 'LIKE', value: '/nom-de-domaine%' }] },
       { title: 'Gestion administrative', contentCollection: 'docs', contentFilters: [{ field: 'path', operator: 'LIKE', value: '/espace-client%' }] },
@@ -125,5 +139,14 @@ export default defineNuxtConfig({
 
   ogImage: {
     zeroRuntime: true
+  },
+
+  schemaOrg: {
+    identity: {
+      type: 'Organization',
+      name: 'o2switch',
+      url: 'https://www.o2switch.fr/',
+      logo: '/brand/o2switch-logo-light-bg.svg'
+    }
   }
 })
