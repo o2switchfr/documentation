@@ -69,17 +69,16 @@ jobs:
           chmod 700 ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/id_rsa
           chmod 0400 ~/.ssh/id_rsa
-          ssh-keyscan -H "$CPANEL_SERVER" >> ~/.ssh/known_hosts
 
       # Run rsync twice : it sometimes hangs, possibly while the Imunify360 firewall reloads its ipset list.
       - name: Sending data with RSYNC
         run: |
           sleep 2
-          rsync --timeout=60 -e "ssh -i ~/.ssh/id_rsa" \
+          rsync --timeout=60 -e "ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa" \
             --exclude=".git" -av --delete build/ \
             "${CPANEL_USERNAME}@${CPANEL_SERVER}:/home/${CPANEL_USERNAME}/public_html" || true
           sleep 2
-          rsync --timeout=60 -e "ssh -i ~/.ssh/id_rsa" \
+          rsync --timeout=60 -e "ssh -o StrictHostKeyChecking=no -i ~/.ssh/id_rsa" \
             --exclude=".git" -av --delete build/ \
             "${CPANEL_USERNAME}@${CPANEL_SERVER}:/home/${CPANEL_USERNAME}/public_html"
 
