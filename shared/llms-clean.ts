@@ -121,3 +121,47 @@ export function cleanMarkdown(markdown: string, tool: ToolResolver): string {
     .join('\n')
     .trim()
 }
+
+const TAGS = 'doc-image|u-badge|card-group|card|tool-card|preview-tool-card|note|tip|warning|caution|callout|icon|youtube-video|tabs-item|tabs|badge'
+const TAG = new RegExp(`<(/?)(${TAGS})((?:\\s+:?[\\w-]+(?:="[^"]*")?)*)\\s*>`, 'g')
+/** Composants sans texte : leur balise fermante, précédée de lignes vides, disparaît avec eux. */
+const EMPTY = new RegExp(`(<(doc-image|u-badge|tool-card|preview-tool-card|icon|youtube-video)\\b(?:"[^"]*"|[^">])*>)\\s*</\\2>`, 'g')
+
+function element(name: string, attributes: string, tool: ToolResolver, site: string): string {
+  const read = (key: string) => attribute(attributes, key)?.replace(/&#x22;/g, '"')
+  const absolute = (url: string) => (url.startsWith('/') ? `${site}${url}` : url)
+  if (name === 'tool-card') {
+    const found = tool(read('tool') ?? '')
+    return found ? `- [${found.name}](${found.url})` : ''
+  }
+  if (name === 'youtube-video') return `[Vidéo : ${read('title') ?? read('id')}](https://www.youtube.com/watch?v=${read('id')})`
+  if (name === 'u-badge') return read('label') ? `**(${read('label')})**` : ''
+  const props: Record<string, string> = {}
+  for (const key of ['title', 'label', 'alt']) {
+    const value = read(key)
+    if (value) props[key] = value
+  }
+  const src = read('src')
+  const to = read('to')
+  if (src) props.src = absolute(src)
+  if (to) props.to = absolute(to)
+  return opening(name, props) ?? ''
+}
+
+function cleanTags(text: string, tool: ToolResolver, site: string): string {
+  return text
+    .replace(EMPTY, '$1')
+    .replace(/<badge>\s*([\s\S]*?)\s*<\/badge>/g, ' **($1)**')
+    .replace(TAG, (_match, closing: string, name: string, attributes: string) =>
+      closing ? '' : element(name, attributes, tool, site))
+    .replace(/\n{3,}/g, '\n\n')
+}
+
+/** Même nettoyage pour les fichiers /raw/*.md, où les composants sont écrits sous forme de balises. */
+export function cleanRawMarkdown(markdown: string, tool: ToolResolver, site: string): string {
+  return markdown
+    .split(/(^[ \t]*(?:`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*(?:`{3,}|~{3,})[ \t]*$)/m)
+    .map((part, index) => (index % 2 ? part : cleanTags(part, tool, site)))
+    .join('')
+    .trim()
+}
