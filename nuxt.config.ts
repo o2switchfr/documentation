@@ -114,7 +114,7 @@ export default defineNuxtConfig({
   // Rapport écrit au build (.output/nuxt-link-checker-report.md). Sans appel réseau : les liens externes restent
   // contrôlés par `npm run check:links`.
   linkChecker: {
-    failOnError: false,
+    failOnError: true,
     fetchRemoteUrls: false,
     report: { markdown: true }
   },
