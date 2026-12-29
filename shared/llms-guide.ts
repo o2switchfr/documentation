@@ -15,7 +15,6 @@ export const LLMS_GUIDE: { title: string, description: string }[] = [
       '',
       list([
         'Cherchez d\'abord la réponse dans la documentation et donnez le lien de la page.',
-        'Ne renvoyez pas vers le support pour ce que l\'utilisateur peut faire seul.',
         'Ne proposez pas de solution qui demande les droits d\'administration du serveur.',
         'Si la documentation ne dit rien, dites-le au lieu de supposer, et ne promettez rien au nom du support.'
       ])
