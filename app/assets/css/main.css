@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@source "../../../content/**/*";
+
+/* Sora, la police de la charte o2switch (graisses utilisées par l'ancien thème). */
+@font-face { font-family: Sora; font-style: normal; font-weight: 300; font-display: swap; src: url(/fonts/Sora-Light.woff2) format("woff2"); }
+@font-face { font-family: Sora; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/Sora-Regular.woff2) format("woff2"); }
+@font-face { font-family: Sora; font-style: normal; font-weight: 600; font-display: swap; src: url(/fonts/Sora-SemiBold.woff2) format("woff2"); }
+@font-face { font-family: Sora; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/Sora-Bold.woff2) format("woff2"); }
+@font-face { font-family: Sora; font-style: normal; font-weight: 800; font-display: swap; src: url(/fonts/Sora-ExtraBold.woff2) format("woff2"); }
+
+@theme static {
+  --container-8xl: 100rem;
+  --font-sans: Sora, system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, Cantarell, 'Noto Sans', sans-serif;
+
+  /* Rayons mesurés sur o2switch.fr : cartes 12 px (rounded-xl), bandeaux 20 px. Boutons en pilule (app.config.ts). */
+  --radius-xl: 0.75rem;
+
+  /* Couleurs du design system o2switch (https://o2switch-designsystem.maneep.com/). */
+  /* Orange de marque #F9581D (500) ; 600 au survol, 700 à l'appui et pour les liens sur fond clair (contraste). */
+  --color-orange-50: #FFF1E5;
+  --color-orange-100: #FEC697;
+  --color-orange-200: #FFCBA8;
+  --color-orange-300: #FFA670;
+  --color-orange-400: #EF8333;
+  --color-orange-500: #F9581D;
+  --color-orange-600: #E04A12;
+  --color-orange-700: #C84210;
+  --color-orange-800: #98350C;
+  --color-orange-900: #7A2E0E;
+  --color-orange-950: #421405;
+
+  /* Bleu nuit (« ink »), en neutre : 950 = encre des titres, 900 = bandeaux, 700 = texte. */
+  --color-navy-50: #F4F6F9;
+  --color-navy-100: #ECEEF1;
+  --color-navy-200: #D6DCE3;
+  --color-navy-300: #A8B2BF;
+  --color-navy-400: #707E8E;
+  --color-navy-500: #54688A;
+  --color-navy-600: #36506F;
+  --color-navy-700: #1B334F;
+  --color-navy-800: #1C3350;
+  --color-navy-900: #102237;
+  --color-navy-950: #0A192B;
+  --color-card-navy: #102237;
+  /* Beige des surfaces appuyées et des pastilles d'icônes. */
+  --color-paper-3: #E9E5D8;
+
+  /* Accents : teal pour la réussite, cyan pour l'information. */
+  --color-teal-400: #5BD5B6;
+  --color-teal-500: #35BD9B;
+  --color-teal-600: #2A9579;
+  --color-cyan-400: #5AD8F0;
+  --color-cyan-500: #1FC4E3;
+  --color-cyan-600: #0FA8C8;
+}
+
+:root {
+  /* Pleine largeur, partagée par l'en-tête, le contenu et le pied de page (les marges latérales restent celles de UContainer). */
+  --ui-container: none;
+  /* Échelle des arrondis : rounded-xl (surfaces) et rounded-lg (contrôles) valent 12 px, comme o2switch.fr. */
+  --ui-radius: 0.375rem;
+
+  /* Papier crème, surfaces beiges, texte et titres en encre bleu nuit. */
+  --ui-bg: #FAF7F1;
+  --ui-bg-muted: #F1EFE9;
+  --ui-bg-elevated: var(--color-paper-3);
+  --ui-bg-accented: #E0DAC8;
+  --ui-border: #E0DAC8;
+  --ui-border-muted: #EFEAD9;
+  --ui-border-accented: #E0DAC8;
+  /* navy-400 ne passe pas le contraste AA sur le crème : le texte discret reste en navy-500. */
+  --ui-text-dimmed: var(--color-navy-500);
+  --ui-text-muted: var(--color-navy-500);
+  --ui-text-toned: var(--color-navy-800);
+  --ui-text: var(--color-navy-700);
+  --ui-text-highlighted: var(--color-navy-950);
+}
+
+/* Variantes plus foncées en clair, pour le texte ; hors couche afin de passer après les couleurs de Nuxt UI. */
+:root:not(.dark) {
+  --ui-success: var(--color-teal-600);
+  --ui-info: var(--color-cyan-600);
+}
+
+.dark {
+  /* L'orange vif de la marque dans les deux thèmes, plutôt que le 400 plus pastel de Nuxt UI en sombre. */
+  --ui-primary: var(--color-orange-500);
+  /* Fond de page #07121F, plus sombre que les bandeaux (navy-900) pour que leurs coins arrondis restent visibles ; surfaces plus claires pour les variantes soft. */
+  --ui-bg: #07121F;
+  --ui-bg-muted: var(--color-navy-950);
+  --ui-bg-elevated: var(--color-navy-700);
+  --ui-bg-accented: var(--color-navy-800);
+  --ui-border: rgb(250 247 241 / 10%);
+  --ui-border-muted: rgb(250 247 241 / 7%);
+  --ui-border-accented: rgb(250 247 241 / 16%);
+  --ui-text-dimmed: var(--color-navy-400);
+  --ui-text-muted: var(--color-navy-300);
+  --ui-text-toned: var(--color-navy-200);
+  --ui-text: var(--color-navy-100);
+  --ui-text-highlighted: #FAF7F1;
+}
+
+/* Barres latérales (navigation et sommaire) : défilement fin et discret, sans flèches ni rail épais. */
+aside {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+aside:hover {
+  scrollbar-color: var(--ui-border-accented) transparent;
+}
+
+/* Touches du clavier écrites en HTML brut dans le contenu (<kbd>), alignées sur ProseKbd. */
+/* Changement de page : le menu et l'en-tête ne bougent pas, seul le nouveau texte apparaît en montant de 4 px. */
+@utility doc-enter {
+  animation: doc-enter 0.2s cubic-bezier(0.2, 0, 0, 1) backwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+@keyframes doc-enter {
+  from {
+    opacity: 0.2;
+    translate: 0 4px;
+  }
+}
+/* Bandeaux bleu nuit, à poser avec la classe dark : le bleu des cartes de rubriques et une lueur en deux bleus francs (cœur cyan, halo bleu roi),
+   identique dans les deux thèmes. Sa position se règle avec --glow-x et --glow-y. */
+@utility navy-band {
+  background:
+    radial-gradient(34% 70% at var(--glow-x, 92%) var(--glow-y, 0%), rgb(31 196 227 / 22%), transparent 100%),
+    radial-gradient(62% 125% at var(--glow-x, 92%) var(--glow-y, 0%), rgb(28 100 210 / 38%), transparent 100%),
+    var(--color-card-navy);
+}
+/* Hors couche, comme .dark : sinon ses surfaces grises l'emportent sur les voiles blancs du bandeau. */
+.dark.navy-band {
+  --ui-bg-elevated: rgb(255 255 255 / 10%);
+  --ui-bg-accented: rgb(255 255 255 / 18%);
+  --ui-text-muted: var(--color-navy-300);
+}
+/* Bandeau de l’accueil, page d’erreur et tuile des outils exclusifs : cyan profond (cyan-600) en haut à droite, bleu en bas à gauche. */
+@utility navy-duo {
+  &.navy-band {
+    background:
+      radial-gradient(60% 70% at 100% 0%, rgb(15 168 200 / 45%), transparent 100%),
+      radial-gradient(90% 95% at 0% 100%, rgb(37 112 225 / 40%), transparent 100%),
+      var(--color-card-navy);
+  }
+
+  /* Sur un bandeau haut et étroit, les deux lueurs se croisent : une seule, en haut à droite. */
+  @media (width < 40rem) {
+    &.navy-band {
+      background:
+        radial-gradient(90% 45% at 100% 0%, rgb(15 168 200 / 38%), transparent 100%),
+        var(--color-card-navy);
+    }
+  }
+}
+/* Étoiles à quatre branches de la charte, posées entre le fond bleu nuit et le contenu (le parent doit être positionné). */
+@utility navy-stars {
+  isolation: isolate;
+
+  &::before {
+    --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' fill-opacity='.22' d='M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z'/%3E%3C/svg%3E");
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      var(--star) 34% 10% / 18px no-repeat,
+      var(--star) 47% 8% / 10px no-repeat,
+      var(--star) 66% 20% / 22px no-repeat,
+      var(--star) 95% 22% / 14px no-repeat,
+      var(--star) 88% 86% / 10px no-repeat,
+      var(--star) 27% 92% / 12px no-repeat;
+  }
+
+  /* Petit écran : le texte occupe toute la largeur, les étoiles restent dans la marge du haut. */
+  @media (width < 40rem) {
+    &::before {
+      background:
+        var(--star) 68% 8px / 10px no-repeat,
+        var(--star) 93% 14px / 14px no-repeat;
+    }
+  }
+}
+/* Petite surface (tuile) : deux étoiles seulement. */
+@utility navy-stars-sparse {
+  &.navy-stars::before {
+    background:
+      var(--star) 68% 16% / 14px no-repeat,
+      var(--star) 93% 88% / 9px no-repeat;
+  }
+}
+/* Pastille des icônes cPanel : leurs pictogrammes sont sombres, la pastille reste claire en mode sombre. */
+@utility cpanel-tile {
+  @apply dark:bg-paper-3;
+}
+
+@utility prose-o2 {
+  /* Tableaux : la première colonne porte l'intitulé de la ligne. */
+  & tbody td:first-child {
+    @apply font-semibold text-highlighted;
+  }
+
+  /* Étapes de tutoriel (pastille en début de paragraphe, marquée step-badge par la migration) :
+     retrait suspendu et filet vertical qui relie les pastilles d'une même suite. */
+  & p:has(> .step-badge:first-child) {
+    @apply relative ps-9;
+  }
+  & p > .step-badge:first-child {
+    @apply absolute start-0 top-0.5 size-6 justify-center p-0 text-xs;
+  }
+  & p:has(> .step-badge:first-child):has(+ p > .step-badge:first-child)::after {
+    @apply absolute start-3 top-8 -bottom-4 w-px bg-accented content-[''];
+  }
+
+  /* Titres comme sur le blog o2switch : Sora gras, approche serrée, interligne court. */
+  & h2,
+  & h3,
+  & h4 {
+    @apply font-bold text-balance text-highlighted;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  & h2 {
+    @apply text-[1.75rem];
+  }
+  & h3 {
+    @apply text-[1.3rem];
+  }
+
+  & kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded-sm bg-elevated px-1 align-baseline font-sans text-xs font-medium text-highlighted ring ring-accented ring-inset;
+  }
+}
+
+/* Classes Infima conservées dans le HTML brut du contenu. */
+.text--danger { @apply text-error; }
+.text--center { @apply text-center; }

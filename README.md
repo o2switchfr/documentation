@@ -1,194 +1,187 @@
 # Documentation o2switch
 
-<img alt="Tigrou" src="static/img/illustration/librarian-tiger.svg" width="300" />
+<img alt="Tigrou, la mascotte o2switch" src="public/img/illustration/librarian-tiger.svg" width="300" />
 
-La nouvelle version de la [documentation o2switch](https://faq.o2switch.fr/) est construite avec 
-[Docusaurus](https://docusaurus.io/), un générateur de site statique moderne.
+La [documentation o2switch](https://faq.o2switch.fr/) : outils cPanel, noms de domaine, emails, espace client et
+guides. C'est un site entièrement statique, construit avec [Nuxt](https://nuxt.com),
+[Nuxt Content](https://content.nuxt.com) et [Nuxt UI](https://ui.nuxt.com).
 
-## Comment lancer le projet ?
+- [Lancer le projet](#lancer-le-projet)
+- [Participer](#participer)
+- [Commandes et tests](#commandes-et-tests)
+- [Architecture](#architecture)
+- [Copyright](#copyright)
 
-Dans un premier temps, il faut installer une version récente de [NodeJS](https://nodejs.org/fr/download/package-manager).
+## Lancer le projet
 
-Ensuite, pour lancer l'environnement de développement du projet, il suffit de cloner le dépôt GIT, d'installer
-les dépendances du projet avec `npm install` puis de lancer `npm start` : 
+Il faut [Node.js](https://nodejs.org/fr/download) 24 et **npm uniquement** (ni pnpm ni yarn : le `package-lock.json`
+fait foi).
 
 ```bash
 git clone git@github.com:o2switchfr/documentation.git
+cd documentation
 npm install
-npm start
+npm run dev        # http://localhost:3000
 ```
 
-Cela lancera le serveur web inclus à NodeJS sur l'adresse `http://localhost:3000`.
+La page se rafraîchit à chaque modification. Avant de publier, lancez `npm run generate` puis `npm test` : la
+génération et les tests sur le site produit révèlent des erreurs invisibles en développement.
 
-On peut ensuite modifier le projet, la page `http://localhost:3000` se rafraichira automatiquement et en direct. 
+## Participer
 
-Après avoir effectué une modification sur le projet, avant de publier cela, il est recommandé de lancer `npm run build`.
-Cela forcera la création d'un build et cela permet de vérifier que les modifications réalisées n'introduisent pas
-d'erreurs (par exemple, des liens cassés / des IDs de pages en double). La phase de build détecte des erreurs qui
-passent parfois inaperçues avec le mode de développement. 
+Proposez vos changements par une pull request vers `main`. La fusion dans `main` met le site en ligne.
 
-## Quelques règles pour participer
+Chaque page a un lien « Corriger cette page » qui ouvre directement son fichier.
 
-Afin de garder la documentation cohérente et maintenable, il est nécessaire de mettre en place quelques règles.
+### Où ranger les fichiers
 
-### Organisation du dossier static
+| Contenu | Emplacement |
+| --- | --- |
+| Pages | `content/<rubrique>/<catégorie>/` |
+| Captures et schémas d'une page | `public/img/docs/<rubrique>/<catégorie>/` |
+| Icônes et aperçus des outils cPanel | `public/img/docs/tools/` |
+| Images réutilisées (mascotte, fonds) | `public/img/` |
 
-Pour éviter d'avoir un dossier `/static` désorganisé et avec des centaines de fichiers à la racine, les images 
-d'illustrations doivent être organisées en suivant la même structure que les pages `docs`.
+Les images suivent l'arborescence des pages, jusqu'à la catégorie : pas de dossier par outil. Les préfixes numériques
+de `content/` (`01.cpanel/02.domaines/`) fixent l'ordre de navigation et n'apparaissent ni dans les adresses ni dans
+`public/img/`.
 
-Par exemple, si la page `docs/cpanel/ma-categorie/mon-outil.md` a besoin d'une illustration ou capture d'écran, 
-il faudra la placer dans `static/img/docs/cpanel/ma-categorie/`.  On s'arrête au niveau de la catégorie, il n'est pas
-nécessaire de recréer un dossier avec le nom de l'outil.
+### Rédiger une page
 
-Les exceptions concernent les images qui peuvent être réutilisées sur plusieurs pages, comme les différentes 
-illustrations de la mascotte o2switch. Pour ces images-là, on peut créer un dossier dans `/static/img` directement.
+Chaque page commence par un en-tête :
 
-### Captures d'écrans et illustrations
-
-Pour les captures d'écrans, il faut essayer de rester cohérent avec le reste de la documentation et les rendre le
-plus lisible possible. 
-
-Quelques règles à suivre : 
-  * Ne prenez pas une capture d'écran de la page entière si cela n'est pas nécessaire. Par exemple, dans cPanel, le
-  menu à gauche peut être exclus des captures, ça n'apporte rien de plus.
-  * À l'inverse, ne prenez pas une capture d'écran qui soit trop zoomé. Prenez une capture d'écran plus globale, afin
-  de garder le contexte et que l'utilisateur puisse se repérer plus facilement. Si besoin, mettez en avant ce que vous
-  souhaitez en utilisant des flèches / rectangles de couleurs.
-  * N'hésitez pas à utiliser les bulles d'étapes (cercles de couleurs avec 1, 2, 3 etc...) dans les captures d'écrans 
-  pour annoter les étapes d'une procédure et guider l'utilisateur au mieux.
-  * Si plusieurs captures d'écrans se suivent dans une page et que ces captures d'écrans ont des bulles d'étapes, alors
-  essayer de varier les couleurs dans les bulles d'aides ou de varier en utilisant des lettres. Exemple, la capture 1
-  du tutoriel va contenir des bulles d'étapes 1, 2, 3 avec un fond rouge. La capture 2 qui suit va contenir des bulles 
-  1, 2, 3 avec un fond vert. Ainsi, dans le texte de la documentation, on peut réutiliser le même code couleur et éviter
-  que l'utilisateur lise la documentation en regardant la mauvaise capture d'écrans d'illustration.  
-  * Essayez de faire des belles captures d'écrans, qui s'intègrent bien dans le thème clair et le thème sombre de la
-  documentation. Par exemple, pour les différents outils cPanel, on peut garder la bordure de fond autour des captures
-  d'écrans, ça s'intègre bien.
-  * Si vous faites une illustration / schéma, pensez au deux modes. L'illustration doit être lisible sur fond clair
-  et sombre. 
-  * Nommez vos images, pensez à utiliser des mots clés pour le référencement / pour s'y retrouver plus facilement
-  * Utilisez le composant pour inclure les images en notant bien les champs Alt, Title et Caption. Le champs Alt peut 
-  être utilisé pour décrire l'image (pensez à un lecteur d'écran), le Title correspondra à ce qui s'affichera en 
-  survolant la souris sur l'image. Et le Caption correspond à la petite phrase explicative qui se situe en dessous
-  de l'image.
-
-Si vous avez un doute, regardez les autres pages et prenez exemple sur la manière dont cela est fait. 
-
-Exemple d'intégration : 
-
-```mdx
-<Image
-    src="/img/docs/cpanel/bases-de-donnees/creer-base-donnees-mysql.png"
-    title="Formulaire de création d'une base de données dans cPanel"
-    caption="Formulaire de création d'une base de données MySQL"
-    alt="Capture d'écran du formulaire de création d'une base de données MySQL"
-/>
-```
-
-Pour les bulles d'aides, on peut utiliser les badges dans le texte écrit pour faire référence à une bulle d'étape
-précise de la capture d'écran. 
-
-```mdx 
-<Badge text="1" type="primary" />
-<Badge text="1" type="secondary" /> 
-<Badge text="1" type="success" /> 
-<Badge text="1" type="info" /> 
-<Badge text="1" type="warning" /> 
-<Badge text="1" type="danger" /> 
-```
-
-Pour les captures d'écrans, on peut utiliser le logiciel [Snagit](https://www.techsmith.fr/snagit/). Pour rester
-cohérent, sur les effets de flèches, rectangles et bulles d'étapes, il faut : 
-  * enlever les effets d'ombres 
-  * garder les mêmes couleurs, on reprend les couleurs par défaut du logiciel, celle proposée de base 
-  * on n'abuse pas des effets en surchargeant l'image
-  * si on encadre un bouton, on essaye de le faire le plus proprement possible en entourant bien le bouton / éléments 
-  * on aligne au mieux les éléments d'annotation que l'on ajoute. Exemple : on annote un formulaire vertical avec des
-  bulles d'étapes, on aligne les bulles d'étapes qu'on ajoute plutôt que de les disperser dans la capture 
-  * si on utilise des flèches, on essaye de faire en sorte de ne pas les faire croiser entre elles 
-  * si on ajoute du texte, on s'assure qu'il reste lisible par rapport au fond de l'image 
-  * si on ajoute des annotations/éléments, on s'assure que ce qu'on ajoute ne masque pas une partie importante de la
-  capture d'écran 
-
-Ci-dessous une capture d'écran issue d'un des guides, annotée en bleu.
-![illustration d'exemple](./static/img/readme/exemple-capture-ecran.png)
-
-### Longueur des lignes 
-
-Une ligne dans un document doit faire 120 caractères au maximum. Si cela dépasse 120 caractères, faites un saut de 
-ligne pour conserver la lisibilité.
-
-Faites cela lorsque c'est techniquement possible. Configurez votre IDE pour inclure une barre visuelle (`editor.rulers`
-dans vscode + l'extension [Rewrap](https://marketplace.visualstudio.com/items?itemName=stkb.rewrap)).
-
-### Référencement / SEO
-
-Pour chaque page, il faut impérativement utiliser l'entête [front matter](https://docusaurus.io/fr/docs/next/markdown-features#front-matter).
-
-Exemple d'entête à utiliser : 
-
-```mdx
+```yaml
 ---
 title: Base de données MySQL
-sidebar_label: Base de données MySQL
-description: L'outil base de donnée MySQL permet de créer des bases de données MySQL, des utilisateurs MySQL et gérer les droits des utilisateurs sur les bases
-image: /img/docs/tools/mysql_databases.png
-tags:
-  - cpanel
-  - hébergement mutualisé
-  - offre unique
-  - offre scale'up
-  - mysql
-  - mariadb
-  - bases de données
+description: L'outil Base de données MySQL permet de créer des bases et des utilisateurs, puis de gérer leurs droits.
+navigation:
+  title: MySQL                              # libellé court dans la barre latérale (facultatif)
+image: /img/docs/tools/mysql_databases.png  # image de partage (facultatif)
+tags: [cpanel, mysql, bases de données]     # aident la recherche
 ---
 ```
 
-Idéalement le titre doit faire moins de 60 caractères, la description entre 150-160 caractères. L'image est normalisée,
-lire la partie suivante pour comprendre.
+- `title` : moins de 60 caractères de préférence.
+- `description` : de 50 à 160 caractères (vérifié par les tests), idéalement proche de 150.
+- Liens internes : en absolu, **avec un slash final** (`/cpanel/bases-de-donnees/mysql-distant/`).
+- Lignes : 120 caractères au maximum, quand c'est techniquement possible.
 
-Les tags sont présents pour la recherche plutôt que le SEO.
+### Pages d'outils cPanel
 
-### Documentation des pages d'outils 
-
-Pour la documentation des pages d'outils dans cPanel, il y a une certaine structure en place pour unifier cela. Une
-page de documentation d'un outil est structuré ainsi : 
-
-```mdx
+```md
 ---
-title: Titre de la page (<= 60 caractères)
-sidebar_label: Nom de l'outil (qui s'affiche dans la Sidebar)
-description: La description pour le SEO (150-160 caractères)
-image: /img/docs/tools/nom_outils.png
-tags:
-  - tag1
-  - tag2
-  - tag3....
+title: Titre de la page
+description: …
+image: /img/docs/tools/nom_outil.png
+tool: nom_outil
 ---
 
-# Titre de la page
+Présentation de l'outil en quelques lignes.
 
-Petite description de l'outil en quelques lignes 
+::preview-tool-card
+---
+tool: "nom_outil"
+---
+::
 
-<PreviewToolCard tool='nom_outils' />
-
-## Sous titre
+## Sous-titre
 ```
 
-`<PreviewToolCard tool='nom_outils' />` est un composant qui permet d'afficher la capture d'écran globale de l'outil
-en page d'accueil. La capture d'écran doit être de l'outil, assez grande et montrer rapidement à quoi ressemble
-l'outil.
+`nom_outil` doit correspondre à un outil défini dans `app/utils/cpanel-tools.ts`. L'aperçu affiché par
+`::preview-tool-card` est le fichier `public/img/docs/tools/<icône de l'outil>.png` : une capture assez large pour
+montrer à quoi ressemble l'outil.
 
-Pour chaque outil, il faut créer un fichier dans `static/img/docs/tools/nom_outil.png`. Il faut bien respecter
-le nom de l'outil, qui doit correspondre à l'un des noms défini dans `src/components/_data/tools.ts`.
+### Captures d'écran et illustrations
 
-### Copyright
+**Cadrage**
+- Ne capturez que ce qui sert. Dans cPanel, le menu de gauche peut être exclu.
+- Gardez assez de contexte pour que le lecteur se repère : mieux vaut annoter que zoomer.
+- Les illustrations et schémas doivent rester lisibles en thème clair et en thème sombre.
+- Donnez aux fichiers des noms explicites, avec les mots-clés utiles.
 
-Tout le contenu de la documentation o2switch est protégé. Le contenu n'est pas libre de droit. Il est interdit de 
-reprendre le contenu pour créer un autre site internet. Cela inclut les différentes images (captures d'écrans) et 
-illustrations. 
+**Annotations** ([Snagit](https://www.techsmith.fr/snagit/) convient)
+- Couleurs par défaut du logiciel, sans ombres et sans surcharge.
+- Encadrez proprement les boutons et alignez les bulles d'étapes entre elles.
+- Ne croisez pas les flèches, ne masquez rien d'important et vérifiez que le texte ajouté reste lisible.
+- Quand plusieurs captures annotées se suivent, changez de couleur (ou passez aux lettres) pour que le lecteur ne
+  confonde pas les étapes.
 
-Le code source de la documentation est partagée publiquement, afin d'autoriser n'importe qui à participer / proposer
-des corrections.
+![Exemple de capture annotée](public/img/readme/exemple-capture-ecran.png)
 
-En contribuant à cette documentation, vous cédez les droits d'auteurs et acceptez que le contenu soit publié en ligne.
+**Insertion**
+
+```md
+::doc-image
+---
+src: "/img/docs/cpanel/bases-de-donnees/creer-base-donnees-mysql.png"
+width: 1722
+height: 1000
+alt: "Formulaire de création d'une base de données MySQL"
+caption: "Création d'une base de données MySQL dans cPanel"
+---
+::
+```
+
+`alt` est obligatoire et décrit l'image à qui ne la voit pas. `caption` s'affiche sous l'image, `title` au survol
+(facultatif). `width` et `height` sont les dimensions réelles du fichier : elles évitent que la page saute au
+chargement.
+
+Dans le texte, renvoyez à une bulle d'étape avec un badge de la même couleur, en début de paragraphe :
+
+```md
+:u-badge{label="1" color="error" class="rounded-full step-badge"} Cliquez sur **Créer**.
+```
+
+Couleurs disponibles : `error`, `info`, `success`, `warning`.
+
+## Commandes et tests
+
+| Commande | Rôle |
+| --- | --- |
+| `npm run dev` | Serveur de développement |
+| `npm run generate` | Site statique dans `.output/public` |
+| `npm test` | Tous les tests (`node --test`) |
+| `npm run lint` | ESLint (`npx eslint . --fix` corrige le style) |
+| `npm run typecheck` | Vérification TypeScript |
+| `npm run check:links` | Liens externes (réseau), rapport dans `liens-externes.md` (non suivi) |
+| `node scripts/perf/serve.mjs 4000` | Sert le site généré en gzip |
+| `node scripts/perf/measure.mjs http://localhost:4000` | Poids, transferts, LCP et CLS en mobile |
+
+Avant un commit : `npm run lint`, `npm run typecheck`, `npm test`. Les tests qui portent sur le site généré sont
+ignorés tant que `npm run generate` n'a pas tourné, et lisent l'ancien résultat s'il date.
+
+| Tests | Vérifient |
+| --- | --- |
+| `content`, `tags`, `scripts/quality/checks` | Descriptions, textes alternatifs, titres uniques, pages orphelines, images inutilisées, tags |
+| `search`, `list`, `suggestions` | Résultats, regroupement et suggestions de la recherche |
+| `navigation`, `article` | Barre latérale, pages précédente et suivante, pages de tags |
+| `search-actions`, `sitemap`, `source-url` | Raccourcis de la recherche, plan du site, lien vers la source |
+| `admonitions`, `figure`, `zoom` | Rendu des encadrés et des images |
+
+Les anomalies de contenu déjà connues sont listées dans `tests/fixtures/` : seule une nouvelle anomalie fait échouer.
+Après correction, mettez la liste à jour avec `UPDATE_BASELINE=1 npm test`.
+
+## Architecture
+
+```
+app/              application Nuxt : pages, composants, thème (orange #F9581D, bleu nuit, Sora)
+  components/content/   composants utilisables dans le Markdown
+content/          pages en Markdown
+public/           images et polices
+server/routes/    index de recherche et sitemap, produits à la génération
+shared/           recherche, offres cPanel et sitemap, sans dépendance à Nuxt
+scripts/          qualité du contenu et mesures de performance
+tests/            tests du contenu et du site généré
+```
+
+La recherche donne un résultat par page, tolère les fautes de frappe et ignore les accents.
+Sur le résultat sélectionné, maintenir Ctrl (ou ⌘) propose de l'ouvrir dans un nouvel onglet ou de le copier.
+Les images sont servies en WebP et le moteur de recherche n'est chargé
+qu'à la première utilisation.
+
+## Copyright
+
+Tout le contenu de la documentation o2switch est protégé et n'est pas libre de droit. Il est interdit de le reprendre
+pour créer un autre site, images, captures d'écran et illustrations comprises.
+
+En contribuant à cette documentation, vous cédez vos droits d'auteur et acceptez que le contenu soit publié en ligne.

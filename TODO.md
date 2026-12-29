@@ -1,28 +1,47 @@
-# TODOLIST
+# À faire
 
-Une petite note interne des choses à faire, des pages à améliorer ou idées.
+Note interne : pages à compléter, sujets à documenter et idées. Cochez une ligne dans la pull request qui la traite.
 
-📄 Améliorer la page /cpanel/o2switch/litespeed-cache-webadc :
-  * explication des différents réglages de l'extension sur WP. Voir si on évoque rapidement le cache objet avec Redis/Memcache.
-  * comment voir si le cache est actif ou non avec les entêtes HTTP / ou l'outil de test
-  * et comment vérifier que le cache est bien efficace sur le site 
-  * explication sur des notions générique sur le cache  : entête de cache / cookie / ESI
-  * explication sur quic.cloud, à quoi cela correspond, est-ce nécessaire
-  * explication sur les services additionnels de litespeed (optimisations images etc...)
-  * outil de debug litespeed pour comprendre pourquoi le cache ne s'active pas sur une page précise + mention de la constante DONOTCACHEPAGE de WP
+- [Cache LiteSpeed](#cache-litespeed)
+- [Espace client](#espace-client)
+- [Emails](#emails)
 
-📄 Documenter les opérations associer un domaine / dissocier un domaine de l'espace client 
+## Cache LiteSpeed
 
-📄 Documenter le système de parrainage / renouvellement gratuit de l'espace client 
+Page à compléter : [LSCache](content/01.cpanel/01.o2switch/06.litespeed-cache-webadc.md). Elle explique déjà
+l'activation, le test du cache et les erreurs courantes.
 
-📄 Parler de la partie des "domaines configurés" dans l'espace client. Expliquer à quoi cela correspond / sert.
+**Régler et vérifier**
 
-📄 Voir si c'est nécessaire de parler des renouvellement au tarif dégressif pour les hébergements sur l'espace client. 
+- [ ] Présenter les réglages de l'extension WordPress, dont le cache objet avec Redis ou Memcached.
+- [ ] Montrer comment lire les en-têtes HTTP pour savoir si une page vient du cache, en plus de l'outil de test.
+- [ ] Expliquer comment mesurer que le cache est réellement efficace sur un site.
+- [ ] Présenter l'outil de diagnostic de LiteSpeed pour comprendre pourquoi une page n'est pas mise en cache, ainsi que
+      la constante `DONOTCACHEPAGE` de WordPress.
 
-📄 Comment commander comme sur l'ancienne FAQ ? Est-ce vraiment utile ? 
+**Comprendre**
 
-📄 Voir pour ajouter des configurations de logiciels de messagerie :
-- Bluemail pour android / iphone 
-- Sparkmail pour toutes les plateformes ?
+- [ ] Expliquer les notions générales : en-têtes de cache, cookies et ESI.
+- [ ] Présenter QUIC.cloud et dire s'il est nécessaire.
+- [ ] Décrire les services complémentaires de LiteSpeed, comme l'optimisation des images.
 
-📄 Webmail : gestion des identités, ajout d'une signature
+## Espace client
+
+- [ ] Documenter l'association et la dissociation d'un domaine.
+- [ ] Documenter le parrainage et le renouvellement gratuit.
+- [ ] Expliquer à quoi servent les « domaines configurés » de l'espace client, à ne pas confondre avec l'outil cPanel
+      [Domaines Configurés](content/01.cpanel/02.domaines/01.configuration-domaine.md).
+- [ ] Décider s'il faut présenter le tarif dégressif au renouvellement d'un hébergement.
+- [ ] Décider si une page « Comment commander », comme dans l'ancienne FAQ, est utile.
+
+## Emails
+
+**[Logiciels de messagerie](content/04.guides/05.emails/01.client)**
+
+- [ ] Ajouter la configuration de BlueMail pour Android et iOS.
+- [ ] Décider s'il faut ajouter Spark, et sur quelles plateformes.
+
+**[Webmail](content/04.guides/05.emails/02.webmail)**
+
+- [ ] Expliquer la gestion des identités.
+- [ ] Expliquer l'ajout d'une signature.
