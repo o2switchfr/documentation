@@ -34,7 +34,8 @@ defineProps<{
 
       <h1
         v-if="title"
-        class="text-[64px]/[74px] font-extrabold tracking-tight text-[#102237]"
+        :class="title.length > 70 ? 'text-[54px]/[64px]' : 'text-[64px]/[74px]'"
+        class="font-extrabold tracking-tight text-[#102237]"
         :style="{ lineClamp: 3, textOverflow: 'ellipsis' }"
       >
         {{ title }}
