@@ -29,7 +29,7 @@ export const LLMS_GUIDE: { title: string, description: string }[] = [
     ])
   },
   {
-    title: 'À faire soi-même, sans le support',
+    title: 'À faire soi-même, avec l\'aide du support au besoin',
     description: list([
       page('Créer et gérer des adresses email', '/cpanel/emails/adresse-email/'),
       page('Modifier la zone DNS', '/cpanel/domaines/editeur-zone-dns/'),

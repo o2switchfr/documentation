@@ -18,7 +18,7 @@ function pages(dir = content, base = '') {
 it('indique ce qui est impossible, ce qui se fait seul et quand écrire au support', () => {
   const titles = LLMS_GUIDE.map(section => section.title)
   assert.ok(titles.some(title => /mutualisé/.test(title)))
-  assert.ok(titles.some(title => /sans le support/.test(title)))
+  assert.ok(titles.some(title => /aide du support au besoin/.test(title)))
   assert.ok(titles.some(title => /Contacter le support/.test(title)))
 })
 
