@@ -23,7 +23,8 @@ const scrolled = computed(() => y.value > 8)
     :ui="{ center: 'flex-1 justify-center', right: 'gap-1' }"
   >
     <template #title>
-      <span class="flex items-baseline gap-3">
+      <!-- Les points du logo dépassent au-dessus des lettres : remontée de 4 px, ce sont les lettres qui sont centrées. -->
+      <span class="relative -top-1 flex items-baseline gap-3">
         <img
           src="/brand/o2switch-logo-light-bg.svg"
           alt="o2switch"
@@ -38,7 +39,7 @@ const scrolled = computed(() => y.value > 8)
           height="24"
           class="hidden h-6 w-auto shrink-0 dark:block"
         >
-        <span class="relative -top-px hidden text-[15px] leading-none font-semibold text-toned sm:inline">Documentation</span>
+        <span class="relative -top-px hidden text-base leading-none font-semibold text-toned sm:inline">Documentation</span>
       </span>
     </template>
 
