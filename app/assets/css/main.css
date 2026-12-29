@@ -148,6 +148,15 @@ aside:hover {
       radial-gradient(90% 95% at 0% 100%, rgb(37 112 225 / 40%), transparent 100%),
       var(--color-card-navy);
   }
+
+  /* Sur un bandeau haut et étroit, les deux lueurs se croisent : une seule, en haut à droite. */
+  @media (width < 40rem) {
+    &.navy-band {
+      background:
+        radial-gradient(90% 45% at 100% 0%, rgb(15 168 200 / 38%), transparent 100%),
+        var(--color-card-navy);
+    }
+  }
 }
 /* Étoiles à quatre branches de la charte, posées entre le fond bleu nuit et le contenu (le parent doit être positionné). */
 @utility navy-stars {
@@ -167,6 +176,15 @@ aside:hover {
       var(--star) 95% 22% / 14px no-repeat,
       var(--star) 88% 86% / 10px no-repeat,
       var(--star) 27% 92% / 12px no-repeat;
+  }
+
+  /* Petit écran : le texte occupe toute la largeur, les étoiles restent dans la marge du haut. */
+  @media (width < 40rem) {
+    &::before {
+      background:
+        var(--star) 68% 8px / 10px no-repeat,
+        var(--star) 93% 14px / 14px no-repeat;
+    }
   }
 }
 /* Petite surface (tuile) : deux étoiles seulement. */

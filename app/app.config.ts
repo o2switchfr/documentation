@@ -226,7 +226,16 @@ export default defineAppConfig({
         'sql': 'i-tabler-database',
         'html': 'i-tabler-brand-html5',
         'csv': 'i-tabler-table',
-        'txt': 'i-tabler-file-text'
+        'txt': 'i-tabler-file-text',
+        'bashrc': 'i-tabler-terminal-2',
+        // Titres en forme de phrase : le point qu'ils contiennent les fait lire comme un nom de fichier.
+        'php 8.5': 'i-tabler-server',
+        'directive pour obtenir un php.ini personnalisé': 'i-tabler-server',
+        'exemple de changement de version de php vers php 5.4': 'i-tabler-server',
+        'php.ini pour php inférieur ou égal à  5.6': 'i-tabler-settings',
+        'php.ini pour php supérieur à 5.6': 'i-tabler-settings',
+        'modification du .bashrc pour inclure nodejs dans le path': 'i-tabler-terminal-2',
+        'hapi.js avec passenger': 'i-tabler-brand-javascript'
       },
       // Liens : orange plus soutenu pour le contraste sur le crème, orange clair en sombre.
       a: {
