@@ -348,6 +348,9 @@ RewriteRule ^(.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 # Disable the "Index of" pages
 Options -Indexes
 
+# llms.txt et les pages en Markdown : sans cette ligne, les accents s’affichent mal dans le navigateur.
+AddCharset UTF-8 .txt .md
+
 # Custom 404
 ErrorDocument 404 /404.html
 
